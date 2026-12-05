@@ -1,0 +1,283 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #0B1220;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #F8FAFC;
+    }
+    .s5-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.20) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .s5-glow {
+      position: absolute;
+      left: 120px;
+      top: 440px;
+      width: 820px;
+      height: 820px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 157, 143, 0.26) 0%, rgba(11, 18, 32, 0) 68%);
+      pointer-events: none;
+    }
+    .s5-header {
+      position: absolute;
+      left: 96px;
+      top: 280px;
+      width: 840px;
+      z-index: 20;
+    }
+    .s5-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 8px;
+    }
+    .s5-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #F8FAFC;
+    }
+    /* Real Pack Contents Grid (y = 474..762) */
+    .s5-pack-grid {
+      position: absolute;
+      left: 96px;
+      top: 474px;
+      width: 836px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      z-index: 14;
+    }
+    .s5-pack-card {
+      background: #131F35;
+      border: 2px solid #263B5E;
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+    .s5-pack-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #5EEAD4;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .s5-pack-label {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: #F8FAFC;
+      line-height: 1.18;
+    }
+    /* Real Safe-by-Default Workflow Configuration Panel (y = 792..1148, well inside y <= 1248) */
+    .s5-safety-card {
+      position: absolute;
+      left: 96px;
+      top: 792px;
+      width: 836px;
+      background: #111C2F;
+      border: 2px solid rgba(94, 234, 212, 0.50);
+      border-radius: 18px;
+      padding: 22px 26px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.40);
+      z-index: 14;
+    }
+    .s5-safety-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.20);
+    }
+    .s5-safety-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .s5-safety-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #5EEAD4;
+    }
+    .s5-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: #172742;
+      border: 2px solid #243959;
+      margin-bottom: 12px;
+    }
+    .s5-toggle-key {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    .s5-toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s5-toggle-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #5EEAD4;
+    }
+    .s5-switch {
+      width: 78px;
+      height: 42px;
+      border-radius: 21px;
+      background: #2A436B;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+    }
+    .s5-knob {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+    .s5-safety-foot {
+      margin-top: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .s5-curtain {
+      position: absolute;
+      inset: 0;
+      background: #0B1220;
+      z-index: 50;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-manifest" data-width="1080" data-height="1920">
+    <div class="s5-grid" data-layout-ignore></div>
+    <div class="s5-glow" data-layout-ignore></div>
+
+    <div class="s5-header" data-beat="pack-manifest">
+      <div class="s5-kicker">WHAT IS INSIDE · V1.0</div>
+      <h2 id="s5-title" class="s5-title">Built to deploy<br />safely.</h2>
+    </div>
+
+    <!-- Real verified pack counts from ZIP archive -->
+    <div class="s5-pack-grid">
+      <div id="s5-c1" class="s5-pack-card">
+        <div class="s5-pack-num">05</div>
+        <div class="s5-pack-label">n8n Workflows</div>
+      </div>
+      <div id="s5-c2" class="s5-pack-card">
+        <div class="s5-pack-num">10</div>
+        <div class="s5-pack-label">PDF Guides</div>
+      </div>
+      <div id="s5-c3" class="s5-pack-card">
+        <div class="s5-pack-num">01</div>
+        <div class="s5-pack-label">Ops Workbook</div>
+      </div>
+      <div id="s5-c4" class="s5-pack-card">
+        <div class="s5-pack-num">100%</div>
+        <div class="s5-pack-label">Built-in Nodes</div>
+      </div>
+    </div>
+
+    <!-- Real safe-by-default engineering controls from README.md -->
+    <div id="s5-safety-card" class="s5-safety-card" data-beat="safe-defaults">
+      <div class="s5-safety-head">
+        <span class="s5-safety-title">Workflow Configuration</span>
+        <span id="s5-safety-badge" class="s5-safety-badge">SAFE MODE</span>
+      </div>
+
+      <div id="s5-tr-1" class="s5-toggle-row">
+        <span class="s5-toggle-key">testMode</span>
+        <div class="s5-toggle-right">
+          <span id="s5-val-1" class="s5-toggle-val">true</span>
+          <div id="s5-sw-1" class="s5-switch">
+            <div id="s5-kn-1" class="s5-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s5-tr-2" class="s5-toggle-row">
+        <span class="s5-toggle-key">dryRun</span>
+        <div class="s5-toggle-right">
+          <span id="s5-val-2" class="s5-toggle-val">true</span>
+          <div id="s5-sw-2" class="s5-switch">
+            <div id="s5-kn-2" class="s5-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s5-safety-foot" class="s5-safety-foot">
+        <span>Inactive on import</span>
+        <span>Zero credentials</span>
+      </div>
+    </div>
+
+    <div id="s5-curtain" class="s5-curtain" data-layout-ignore></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    gsap.set("#s5-title", { opacity: 0, y: 22 });
+    gsap.set(["#s5-c1", "#s5-c2", "#s5-c3", "#s5-c4"], { opacity: 0, y: 22, scale: 0.96 });
+    gsap.set("#s5-safety-card", { opacity: 0, y: 26 });
+    gsap.set(["#s5-val-1", "#s5-val-2"], { opacity: 0, x: -12 });
+    gsap.set("#s5-safety-foot", { opacity: 0, y: 12 });
+    gsap.set("#s5-curtain", { opacity: 0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#s5-title", { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.05);
+    tl.to("#s5-c1", { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" }, 0.16);
+    tl.to("#s5-c2", { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" }, 0.28);
+    tl.to("#s5-c3", { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" }, 0.40);
+    tl.to("#s5-c4", { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" }, 0.52);
+
+    tl.to("#s5-safety-card", { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.72);
+
+    // Synced switch activations at 1.82s (19.42s global) and 2.52s (20.12s global) with tracked UI confirmations
+    tl.to("#s5-tr-1", { borderColor: "#2A9D8F", backgroundColor: "#143043", duration: 0.22 }, 1.82);
+    tl.to("#s5-sw-1", { backgroundColor: "#2A9D8F", duration: 0.20 }, 1.82);
+    tl.to("#s5-kn-1", { x: 36, duration: 0.22, ease: "power3.out" }, 1.82);
+    tl.to("#s5-val-1", { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, 1.86);
+
+    tl.to("#s5-tr-2", { borderColor: "#2A9D8F", backgroundColor: "#143043", duration: 0.22 }, 2.52);
+    tl.to("#s5-sw-2", { backgroundColor: "#2A9D8F", duration: 0.20 }, 2.52);
+    tl.to("#s5-kn-2", { x: 36, duration: 0.22, ease: "power3.out" }, 2.52);
+    tl.to("#s5-val-2", { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, 2.56);
+
+    // Final safety audit footer reveal eliminates dead stretch cleanly
+    tl.to("#s5-safety-foot", { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 3.05);
+
+    // Smooth dark cross-dissolve into Scene 6 Crest Reveal
+    tl.to("#s5-curtain", { opacity: 1, duration: 0.34, ease: "power2.inOut" }, 4.04);
+
+    window.__timelines["scene-05-manifest"] = tl;
+    tl.seek(0);
+  </script>
+</template>

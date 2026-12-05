@@ -1,0 +1,407 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #F4F7FB;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #0F172A;
+    }
+    .s4-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(31, 58, 95, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 58, 95, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .s4-header {
+      position: absolute;
+      left: 96px;
+      top: 280px;
+      width: 840px;
+      z-index: 20;
+    }
+    .s4-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #115E59;
+      margin-bottom: 8px;
+    }
+    .s4-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+    /* Real Solo-Web-Studio-Operations-Template.xlsx Window (y = 474..1234, inside Reels safe zone!) */
+    .s4-sheet-win {
+      position: absolute;
+      left: 96px;
+      top: 474px;
+      width: 836px;
+      height: 760px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+      overflow: hidden;
+      z-index: 12;
+    }
+    .s4-sheet-bar {
+      height: 68px;
+      background: #1F3A5F;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+    }
+    .s4-sheet-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .s4-sheet-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #CCFBF1;
+    }
+    /* Tab Body Container */
+    .s4-panels {
+      position: relative;
+      width: 836px;
+      height: 598px;
+    }
+    .s4-panel {
+      position: absolute;
+      inset: 0;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s4-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .s4-panel-wf {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1F3A5F;
+    }
+    /* High-contrast teal badge (#115E59 on #E6F7F4 = 7.1:1 WCAG AAA) */
+    .s4-panel-sched {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #115E59;
+      background: #E6F7F4;
+      padding: 6px 16px;
+      border-radius: 8px;
+    }
+    .s4-table-row {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-table-row-active {
+      background: #F0FDFA;
+      border-color: #2A9D8F;
+    }
+    .s4-row-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s4-row-id {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #475569;
+    }
+    .s4-row-main {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .s4-pill-teal {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #0F5132;
+      background: #D1FAE5;
+      padding: 8px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .s4-pill-amber {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #78350F;
+      background: #FEF3C7;
+      padding: 8px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .s4-pill-navy {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #1F3A5F;
+      padding: 8px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .s4-footer-note {
+      margin-top: auto;
+      background: #0F1D33;
+      color: #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+    }
+    .s4-footer-accent {
+      color: #5EEAD4;
+      font-weight: 600;
+    }
+    /* Bottom Google Sheets 5-Tab Bar (balanced proportional widths so Milestones has generous padding) */
+    .s4-tabbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 94px;
+      background: #F1F5F9;
+      border-top: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 8px;
+    }
+    .s4-tab {
+      flex: 0.92;
+      height: 60px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #334155;
+      background: #E2E8F0;
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+    .s4-tab-wide {
+      flex: 1.42;
+    }
+    .s4-tab-med {
+      flex: 1.18;
+    }
+    .s4-tab-active {
+      background: #1F3A5F;
+      color: #FFFFFF;
+    }
+    .s4-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .s4-curtain-dark {
+      position: absolute;
+      inset: 0;
+      background: #0B1220;
+      z-index: 50;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-04-ops-hub" data-width="1080" data-height="1920">
+    <div class="s4-grid" data-layout-ignore></div>
+
+    <div class="s4-header" data-beat="ops-intro">
+      <div class="s4-kicker">WORKFLOWS 03 · 04 · 05</div>
+      <h2 id="s4-title" class="s4-title">One Operations Hub.<br />Always watching.</h2>
+    </div>
+
+    <div id="s4-sheet-win" class="s4-sheet-win" data-beat="ops-sheet">
+      <div class="s4-sheet-bar">
+        <span class="s4-sheet-name">Operations-Template.xlsx</span>
+        <span class="s4-sheet-badge">5 TABS</span>
+      </div>
+
+      <div class="s4-panels" data-layout-allow-overlap>
+        <!-- Panel 1: WF 03 Milestones (0.00s - 1.60s) -->
+        <div id="s4-p-milestones" class="s4-panel">
+          <div class="s4-panel-head">
+            <span class="s4-panel-wf">03 · Milestones</span>
+            <span class="s4-panel-sched">08:00 UTC</span>
+          </div>
+          <div class="s4-table-row">
+            <div class="s4-row-col">
+              <span class="s4-row-id">EX-MS-001</span>
+              <span class="s4-row-main">Design approval</span>
+            </div>
+            <span class="s4-pill-teal">completed</span>
+          </div>
+          <div class="s4-table-row s4-table-row-active">
+            <div class="s4-row-col">
+              <span class="s4-row-id">EX-MS-003</span>
+              <span class="s4-row-main">Site launch</span>
+            </div>
+            <span class="s4-pill-amber">due_soon</span>
+          </div>
+          <div class="s4-footer-note">
+            <span>Weekday digest</span>
+            <span class="s4-footer-accent">GMAIL SENT</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: WF 04 Client Feedback (1.62s - 3.12s) -->
+        <div id="s4-p-feedback" class="s4-panel">
+          <div class="s4-panel-head">
+            <span class="s4-panel-wf">04 · Feedback</span>
+            <span class="s4-panel-sched">WEBHOOK</span>
+          </div>
+          <div class="s4-table-row s4-table-row-active">
+            <div class="s4-row-col">
+              <span class="s4-row-id">EX-FB-001</span>
+              <span class="s4-row-main">Homepage layout</span>
+            </div>
+            <span class="s4-pill-teal">approved</span>
+          </div>
+          <div class="s4-table-row">
+            <div class="s4-row-col">
+              <span class="s4-row-id">EX-FB-002</span>
+              <span class="s4-row-main">Menu page</span>
+            </div>
+            <span class="s4-pill-amber">revision</span>
+          </div>
+          <div class="s4-footer-note">
+            <span>Client decision</span>
+            <span class="s4-footer-accent">LOGGED</span>
+          </div>
+        </div>
+
+        <!-- Panel 3: WF 05 Website Uptime Monitor (3.14s - 4.80s) -->
+        <div id="s4-p-uptime" class="s4-panel">
+          <div class="s4-panel-head">
+            <span class="s4-panel-wf">05 · Uptime</span>
+            <span class="s4-panel-sched">EVERY 5M</span>
+          </div>
+          <div class="s4-table-row s4-table-row-active">
+            <div class="s4-row-col">
+              <span class="s4-row-id">EX-MON-001</span>
+              <span class="s4-row-main">Example Bakery</span>
+            </div>
+            <span class="s4-pill-teal">200 OK</span>
+          </div>
+          <div class="s4-table-row s4-table-row-active">
+            <div class="s4-row-col">
+              <span class="s4-row-id">EX-MON-002</span>
+              <span class="s4-row-main">Example Studio</span>
+            </div>
+            <span class="s4-pill-navy">MONITORED</span>
+          </div>
+          <div class="s4-footer-note">
+            <span>HTTP check</span>
+            <span class="s4-footer-accent">ALERT READY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real 5 sheet tabs (Leads, Clients, Milestones, Feedback, Uptime) -->
+      <div class="s4-tabbar">
+        <div class="s4-tab" data-layout-ignore>Leads</div>
+        <div class="s4-tab" data-layout-ignore>Clients</div>
+        <div id="s4-tab-3" class="s4-tab s4-tab-wide s4-tab-active">Milestones</div>
+        <div id="s4-tab-4" class="s4-tab s4-tab-med">Feedback</div>
+        <div id="s4-tab-5" class="s4-tab">Uptime</div>
+      </div>
+    </div>
+
+    <svg id="s4-cursor" class="s4-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path
+        d="M10 6L38 22L24 26L18 40L10 6Z"
+        fill="#0F172A"
+        stroke="#FFFFFF"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <div id="s4-curtain" class="s4-curtain-dark" data-layout-ignore></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    gsap.set("#s4-title", { opacity: 0, y: 22 });
+    gsap.set("#s4-sheet-win", { opacity: 0, y: 26 });
+    gsap.set("#s4-p-feedback", { autoAlpha: 0, x: 40 });
+    gsap.set("#s4-p-uptime", { autoAlpha: 0, x: 40 });
+    gsap.set("#s4-cursor", { x: 880, y: 1300, opacity: 0 });
+    gsap.set("#s4-curtain", { clipPath: "inset(0% 0% 0% 100%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#s4-title", { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.02);
+    tl.to("#s4-sheet-win", { opacity: 1, y: 0, duration: 0.17, ease: "power3.out" }, 0.02);
+
+    // Cursor clicks "Feedback" tab at 1.60s (y = 1186)
+    tl.to("#s4-cursor", { opacity: 1, x: 686, y: 1186, duration: 0.38, ease: "power3.out" }, 1.18);
+    tl.to("#s4-tab-3", { backgroundColor: "#E2E8F0", color: "#334155", duration: 0.12 }, 1.60);
+    tl.to("#s4-tab-4", { backgroundColor: "#1F3A5F", color: "#FFFFFF", duration: 0.12 }, 1.60);
+    tl.to("#s4-p-milestones", { autoAlpha: 0, x: -34, duration: 0.14, ease: "power2.in" }, 1.56);
+    tl.to("#s4-p-feedback", { autoAlpha: 1, x: 0, duration: 0.24, ease: "power3.out" }, 1.68);
+
+    // Cursor slides to "Uptime" tab and clicks at 3.10s
+    tl.to("#s4-cursor", { x: 848, y: 1186, duration: 0.34, ease: "power3.out" }, 2.74);
+    tl.to("#s4-tab-4", { backgroundColor: "#E2E8F0", color: "#334155", duration: 0.12 }, 3.10);
+    tl.to("#s4-tab-5", { backgroundColor: "#1F3A5F", color: "#FFFFFF", duration: 0.12 }, 3.10);
+    tl.to("#s4-p-feedback", { autoAlpha: 0, x: -34, duration: 0.14, ease: "power2.in" }, 3.06);
+    tl.to("#s4-p-uptime", { autoAlpha: 1, x: 0, duration: 0.24, ease: "power3.out" }, 3.18);
+    tl.to("#s4-cursor", { opacity: 0, y: 1236, duration: 0.22, ease: "power2.in" }, 3.40);
+
+    // Clean wipe into Scene 5 (Dark Obsidian)
+    tl.fromTo(
+      "#s4-curtain",
+      { clipPath: "inset(0% 0% 0% 100%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+      4.44
+    );
+
+    window.__timelines["scene-04-ops-hub"] = tl;
+    tl.seek(0);
+  </script>
+</template>

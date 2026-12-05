@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #0B1220;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #F8FAFC;
+    }
+    .s6-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .s6-glow {
+      position: absolute;
+      left: 90px;
+      top: 330px;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 157, 143, 0.32) 0%, rgba(31, 58, 95, 0.16) 44%, rgba(11, 18, 32, 0) 70%);
+      pointer-events: none;
+    }
+    /* Dead-centered inside Instagram Reels safe zone (y = 344..1070) */
+    .s6-center {
+      position: absolute;
+      left: 96px;
+      top: 344px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 20;
+    }
+    /* Performed 5-Node Independent Studio Crest */
+    .s6-crest {
+      width: 164px;
+      height: 164px;
+      margin-bottom: 34px;
+    }
+    .s6-version {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 16px;
+    }
+    .s6-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #F8FAFC;
+      margin-bottom: 22px;
+    }
+    .s6-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #CBD5E1;
+      margin-bottom: 44px;
+    }
+    .s6-cta-btn {
+      position: relative;
+      padding: 24px 50px;
+      border-radius: 14px;
+      background: #1F3A5F;
+      border: 2px solid #5EEAD4;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      box-shadow: 0 20px 48px rgba(42, 157, 143, 0.22);
+      margin-bottom: 34px;
+    }
+    .s6-legal {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+    .s6-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      z-index: 35;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-cta" data-width="1080" data-height="1920">
+    <div class="s6-grid" data-layout-ignore></div>
+    <div id="s6-glow" class="s6-glow" data-layout-ignore></div>
+
+    <div class="s6-center" data-beat="brand-cta">
+      <!-- 5-Node Studio Crest (5 workflows converging into 1 architectural hub) -->
+      <svg class="s6-crest" viewBox="0 0 184 184" fill="none" data-layout-ignore>
+        <rect x="8" y="8" width="168" height="168" rx="34" fill="#13223A" stroke="#2A9D8F" stroke-width="3" />
+        <path id="s6-link-1" d="M54 56 L92 92" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" />
+        <path id="s6-link-2" d="M130 56 L92 92" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" />
+        <path id="s6-link-3" d="M54 128 L92 92" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" />
+        <path id="s6-link-4" d="M130 128 L92 92" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" />
+        <circle id="s6-nd-1" cx="54" cy="56" r="11" fill="#38BDF8" />
+        <circle id="s6-nd-2" cx="130" cy="56" r="11" fill="#5EEAD4" />
+        <circle id="s6-nd-3" cx="54" cy="128" r="11" fill="#5EEAD4" />
+        <circle id="s6-nd-4" cx="130" cy="128" r="11" fill="#38BDF8" />
+        <circle id="s6-nd-5" cx="92" cy="92" r="18" fill="#2A9D8F" stroke="#F8FAFC" stroke-width="4" />
+      </svg>
+
+      <div id="s6-version" class="s6-version">VERSION 1.0 · N8N 2.X</div>
+      <h1 id="s6-title" class="s6-title" data-var-text="productTitle">
+        Solo Web Studio<br />Automation Pack
+      </h1>
+      <div id="s6-sub" class="s6-sub">5 Workflows · Ops Sheet · 10 Guides</div>
+      <div id="s6-cta-btn" class="s6-cta-btn" data-var-text="ctaText">Get the Automation Pack</div>
+      <div id="s6-legal" class="s6-legal">For n8n + Google Workspace<br />Independent Pack</div>
+    </div>
+
+    <svg id="s6-cursor" class="s6-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path
+        d="M10 6L38 22L24 26L18 40L10 6Z"
+        fill="#FFFFFF"
+        stroke="#0B1220"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    gsap.set("#s6-glow", { opacity: 0.4, scale: 0.85 });
+    gsap.set("#s6-nd-1", { x: -24, y: -24, opacity: 0 });
+    gsap.set("#s6-nd-2", { x: 24, y: -24, opacity: 0 });
+    gsap.set("#s6-nd-3", { x: -24, y: 24, opacity: 0 });
+    gsap.set("#s6-nd-4", { x: 24, y: 24, opacity: 0 });
+    gsap.set("#s6-nd-5", { scale: 0.4, opacity: 0, transformOrigin: "92px 92px" });
+    gsap.set(["#s6-link-1", "#s6-link-2", "#s6-link-3", "#s6-link-4"], { opacity: 0 });
+    gsap.set(["#s6-version", "#s6-title", "#s6-sub", "#s6-cta-btn", "#s6-legal"], { opacity: 0, y: 22 });
+    gsap.set("#s6-cursor", { x: 960, y: 1200, opacity: 0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Performed Crest Lockup (0.08s - 0.60s)
+    tl.to("#s6-glow", { opacity: 1, scale: 1, duration: 0.80, ease: "power2.out" }, 0.05);
+    tl.to(["#s6-nd-1", "#s6-nd-2", "#s6-nd-3", "#s6-nd-4"], { x: 0, y: 0, opacity: 1, duration: 0.36, ease: "power3.out", stagger: 0.04 }, 0.08);
+    tl.to("#s6-nd-5", { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.7)" }, 0.24);
+    tl.to(["#s6-link-1", "#s6-link-2", "#s6-link-3", "#s6-link-4"], { opacity: 1, duration: 0.26 }, 0.32);
+
+    // Crisp Brand Lockup Reveal
+    tl.to("#s6-version", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.36);
+    tl.to("#s6-title", { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.46);
+    tl.to("#s6-sub", { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.62);
+    tl.to("#s6-cta-btn", { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.78);
+    tl.to("#s6-legal", { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.92);
+
+    // Performed CTA Click at 2.12s (24.12s global -> synced with 24.15s click + chime!)
+    tl.to("#s6-cursor", { opacity: 1, x: 640, y: 904, duration: 0.56, ease: "power3.out" }, 1.54);
+    tl.to("#s6-cta-btn", { scale: 0.95, duration: 0.07, ease: "power2.in" }, 2.12);
+    tl.to("#s6-cta-btn", { scale: 1.0, backgroundColor: "#2A9D8F", color: "#062822", duration: 0.18, ease: "power2.out" }, 2.19);
+    tl.to("#s6-cursor", { opacity: 0, x: 700, y: 950, duration: 0.18, ease: "power2.in" }, 2.26);
+
+    window.__timelines["scene-06-cta"] = tl;
+    tl.seek(0);
+  </script>
+</template>

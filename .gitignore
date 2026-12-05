@@ -6,3 +6,18 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# HyperFrames rendered exports, previews, caches, and temporary artifacts
+.hyperframes/
+hyperframes-workspace/exports/*.mp4
+hyperframes-workspace/exports/*.mov
+hyperframes-workspace/exports/*.webm
+hyperframes-workspace/projects/**/*.mp4
+hyperframes-workspace/projects/**/*.mov
+hyperframes-workspace/projects/**/*.webm
+hyperframes-workspace/projects/**/*.wav
+hyperframes-workspace/projects/**/snaps*/
+hyperframes-workspace/projects/**/tmp/
+hyperframes-workspace/projects/**/temp/
+hyperframes-workspace/projects/**/*-preview.*
+hyperframes-workspace/projects/**/*-qa-*.png

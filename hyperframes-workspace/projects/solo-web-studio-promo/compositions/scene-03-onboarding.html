@@ -1,0 +1,294 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #0F1D33;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #F8FAFC;
+    }
+    .s3-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.20) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .s3-glow {
+      position: absolute;
+      left: 140px;
+      top: 420px;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 157, 143, 0.24) 0%, rgba(15, 29, 51, 0) 68%);
+      pointer-events: none;
+    }
+    .s3-header {
+      position: absolute;
+      left: 96px;
+      top: 280px;
+      width: 840px;
+      z-index: 20;
+    }
+    .s3-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 8px;
+    }
+    .s3-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #F8FAFC;
+    }
+    /* Pipeline strip from real 02-Client-Onboarding.json (y = 472..578) */
+    .s3-pipeline {
+      position: absolute;
+      left: 96px;
+      top: 472px;
+      width: 836px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      z-index: 14;
+    }
+    .s3-step {
+      background: #162844;
+      border: 2px solid #2A436B;
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .s3-step-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.15;
+      color: #93C5FD;
+      margin-bottom: 4px;
+    }
+    .s3-step-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    /* Google Drive Real Subfolder Provisioner Card (y = 602..1146, comfortably inside y <= 1248) */
+    .s3-drive-card {
+      position: absolute;
+      left: 96px;
+      top: 602px;
+      width: 836px;
+      background: #13223A;
+      border: 2px solid rgba(94, 234, 212, 0.42);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.35);
+      z-index: 14;
+    }
+    .s3-drive-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 20px;
+    }
+    .s3-drive-path {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .s3-drive-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #5EEAD4;
+    }
+    /* Exact 4 real subfolders from Prepare Subfolders node in 02-Client-Onboarding.json */
+    .s3-folder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .s3-folder {
+      background: #1A2F4E;
+      border: 2px solid #2C4873;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s3-folder-icon {
+      width: 40px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .s3-folder-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    /* Downstream completion cards: Clients Sheet + Welcome Email */
+    .s3-outcomes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s3-outcome-row {
+      background: #0D3331;
+      border: 2px solid #2A9D8F;
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3-outcome-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 29px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    .s3-outcome-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #5EEAD4;
+    }
+    .s3-curtain-light {
+      position: absolute;
+      inset: 0;
+      background: #F4F7FB;
+      z-index: 50;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-onboarding" data-width="1080" data-height="1920">
+    <div class="s3-grid" data-layout-ignore></div>
+    <div class="s3-glow" data-layout-ignore></div>
+
+    <div class="s3-header" data-beat="wf02-intro">
+      <div class="s3-kicker">WORKFLOW 02 · ONBOARDING</div>
+      <h2 id="s3-title" class="s3-title">Clients onboarded<br />in seconds.</h2>
+    </div>
+
+    <div class="s3-pipeline" data-beat="wf02-steps">
+      <div id="s3-st-1" class="s3-step">
+        <div class="s3-step-tag">01</div>
+        <div class="s3-step-name">Dedup Check</div>
+      </div>
+      <div id="s3-st-2" class="s3-step">
+        <div class="s3-step-tag">02</div>
+        <div class="s3-step-name">Drive Tree</div>
+      </div>
+      <div id="s3-st-3" class="s3-step">
+        <div class="s3-step-tag">03</div>
+        <div class="s3-step-name">Welcome Mail</div>
+      </div>
+    </div>
+
+    <div id="s3-drive-card" class="s3-drive-card" data-beat="wf02-folders">
+      <div class="s3-drive-top">
+        <span class="s3-drive-path">Drive / Example Bakery</span>
+        <span class="s3-drive-pill">4 FOLDERS</span>
+      </div>
+
+      <!-- Exact 4 subfolder names from Prepare Subfolders JS node -->
+      <div class="s3-folder-grid">
+        <div id="s3-f1" class="s3-folder">
+          <svg class="s3-folder-icon" viewBox="0 0 44 36" fill="none" data-layout-ignore>
+            <path d="M4 6C4 3.8 5.8 2 8 2H17L21 7H36C38.2 7 40 8.8 40 11V30C40 32.2 38.2 34 36 34H8C5.8 34 4 32.2 4 30V6Z" fill="#2A9D8F" />
+          </svg>
+          <span class="s3-folder-name">Assets</span>
+        </div>
+        <div id="s3-f2" class="s3-folder">
+          <svg class="s3-folder-icon" viewBox="0 0 44 36" fill="none" data-layout-ignore>
+            <path d="M4 6C4 3.8 5.8 2 8 2H17L21 7H36C38.2 7 40 8.8 40 11V30C40 32.2 38.2 34 36 34H8C5.8 34 4 32.2 4 30V6Z" fill="#2A9D8F" />
+          </svg>
+          <span class="s3-folder-name">Deliverables</span>
+        </div>
+        <div id="s3-f3" class="s3-folder">
+          <svg class="s3-folder-icon" viewBox="0 0 44 36" fill="none" data-layout-ignore>
+            <path d="M4 6C4 3.8 5.8 2 8 2H17L21 7H36C38.2 7 40 8.8 40 11V30C40 32.2 38.2 34 36 34H8C5.8 34 4 32.2 4 30V6Z" fill="#2A9D8F" />
+          </svg>
+          <span class="s3-folder-name">References</span>
+        </div>
+        <div id="s3-f4" class="s3-folder">
+          <svg class="s3-folder-icon" viewBox="0 0 44 36" fill="none" data-layout-ignore>
+            <path d="M4 6C4 3.8 5.8 2 8 2H17L21 7H36C38.2 7 40 8.8 40 11V30C40 32.2 38.2 34 36 34H8C5.8 34 4 32.2 4 30V6Z" fill="#2A9D8F" />
+          </svg>
+          <span class="s3-folder-name">Documents</span>
+        </div>
+      </div>
+
+      <div class="s3-outcomes">
+        <div id="s3-out-1" class="s3-outcome-row">
+          <span class="s3-outcome-title">Clients Sheet Updated</span>
+          <span class="s3-outcome-status">EX-CLI-001</span>
+        </div>
+        <div id="s3-out-2" class="s3-outcome-row">
+          <span class="s3-outcome-title">Client Welcome Email</span>
+          <span class="s3-outcome-status">SENT</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s3-curtain" class="s3-curtain-light" data-layout-ignore></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    gsap.set("#s3-title", { opacity: 0, y: 24 });
+    gsap.set(["#s3-st-1", "#s3-st-2", "#s3-st-3"], { opacity: 0, y: 18 });
+    gsap.set("#s3-drive-card", { opacity: 0, y: 26 });
+    gsap.set(["#s3-f1", "#s3-f2", "#s3-f3", "#s3-f4"], { opacity: 0, scale: 0.90, y: 12 });
+    gsap.set(["#s3-out-1", "#s3-out-2"], { opacity: 0, y: 14 });
+    gsap.set("#s3-curtain", { clipPath: "inset(100% 0% 0% 0%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#s3-title", { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.06);
+    tl.to("#s3-st-1", { opacity: 1, y: 0, borderColor: "#5EEAD4", duration: 0.28, ease: "power3.out" }, 0.22);
+    tl.to("#s3-st-2", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.36);
+    tl.to("#s3-st-3", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.50);
+    tl.to("#s3-drive-card", { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.58);
+
+    // Highlight Step 2 & materialize exact 4 real Drive subfolders synced with 4 ascending pings
+    tl.to("#s3-st-2", { borderColor: "#5EEAD4", backgroundColor: "#143548", duration: 0.20 }, 1.15);
+    tl.to("#s3-f1", { opacity: 1, scale: 1, y: 0, borderColor: "#5EEAD4", duration: 0.26, ease: "back.out(1.4)" }, 1.22);
+    tl.to("#s3-f2", { opacity: 1, scale: 1, y: 0, borderColor: "#5EEAD4", duration: 0.26, ease: "back.out(1.4)" }, 1.52);
+    tl.to("#s3-f3", { opacity: 1, scale: 1, y: 0, borderColor: "#5EEAD4", duration: 0.26, ease: "back.out(1.4)" }, 1.82);
+    tl.to("#s3-f4", { opacity: 1, scale: 1, y: 0, borderColor: "#5EEAD4", duration: 0.26, ease: "back.out(1.4)" }, 2.12);
+
+    // Step 3 completion: Clients sheet + Welcome email
+    tl.to("#s3-st-3", { borderColor: "#5EEAD4", backgroundColor: "#143548", duration: 0.20 }, 2.58);
+    tl.to("#s3-out-1", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 2.62);
+    tl.to("#s3-out-2", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 2.92);
+
+    tl.fromTo(
+      "#s3-curtain",
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+      4.24
+    );
+
+    window.__timelines["scene-03-onboarding"] = tl;
+    tl.seek(0);
+  </script>
+</template>

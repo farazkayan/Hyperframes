@@ -1,0 +1,387 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #F4F7FB;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #0F172A;
+    }
+    .s2-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(31, 58, 95, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 58, 95, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .s2-header {
+      position: absolute;
+      left: 96px;
+      top: 280px;
+      width: 840px;
+      z-index: 20;
+    }
+    .s2-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #115E59;
+      margin-bottom: 8px;
+    }
+    .s2-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+    /* Real Website-Form-Example.html Window (y = 468..768, zero overlap with graph card below) */
+    .s2-form-card {
+      position: absolute;
+      left: 96px;
+      top: 468px;
+      width: 836px;
+      background: #FFFFFF;
+      border: 2px solid #D0D7DE;
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      z-index: 12;
+    }
+    .s2-win-bar {
+      height: 46px;
+      background: #F8FAFC;
+      border-bottom: 1.5px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+    .s2-dots {
+      display: flex;
+      gap: 9px;
+    }
+    .s2-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+    .s2-win-url {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #475569;
+    }
+    .s2-form-body {
+      padding: 14px 22px 16px;
+    }
+    .s2-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .s2-field {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+    .s2-field-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.15;
+      color: #475569;
+      margin-bottom: 2px;
+    }
+    .s2-field-val {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .s2-form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-honeypot-note {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #115E59;
+      font-weight: 600;
+    }
+    .s2-submit-btn {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #1F3A5F;
+      padding: 10px 26px;
+      border-radius: 10px;
+    }
+    /* Real 01-Website-Lead-Capture.json Node Execution Graph (y = 814..1238, crisp 18px gap below form card) */
+    .s2-graph-wrap {
+      position: absolute;
+      left: 96px;
+      top: 814px;
+      width: 836px;
+      height: 424px;
+      background: #0F1D33;
+      border-radius: 18px;
+      border: 2px solid #1E3354;
+      padding: 16px 24px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+      z-index: 12;
+    }
+    .s2-graph-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .s2-graph-file {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #93C5FD;
+    }
+    .s2-graph-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #5EEAD4;
+    }
+    .s2-nodes-canvas {
+      position: relative;
+      width: 788px;
+      height: 334px;
+    }
+    .s2-svg-edges {
+      position: absolute;
+      inset: 0;
+      width: 788px;
+      height: 334px;
+      pointer-events: none;
+    }
+    .s2-node {
+      position: absolute;
+      width: 356px;
+      height: 92px;
+      border-radius: 12px;
+      background: #172947;
+      border: 2px solid #2A436B;
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s2-node-type {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.10;
+      color: #94A3B8;
+      margin-bottom: 2px;
+    }
+    .s2-node-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 29px;
+      line-height: 1.12;
+      font-weight: 600;
+      color: #F8FAFC;
+      white-space: nowrap;
+    }
+    /* Result confirmation bar at bottom of graph */
+    .s2-result-toast {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 788px;
+      height: 60px;
+      border-radius: 10px;
+      background: #0D3331;
+      border: 2px solid #2A9D8F;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+    .s2-toast-text {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #5EEAD4;
+    }
+    .s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .s2-curtain-navy {
+      position: absolute;
+      inset: 0;
+      background: #0F1D33;
+      z-index: 50;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-leads" data-width="1080" data-height="1920">
+    <div class="s2-grid" data-layout-ignore></div>
+
+    <div class="s2-header" data-beat="wf01-intro">
+      <div class="s2-kicker">WORKFLOW 01 · LEAD CAPTURE</div>
+      <h2 id="s2-title" class="s2-title">Every lead logged.<br />Zero copy-paste.</h2>
+    </div>
+
+    <!-- Real fields from Examples/Website-Form-Example.html -->
+    <div id="s2-form-card" class="s2-form-card" data-beat="wf01-form">
+      <div class="s2-win-bar">
+        <div class="s2-dots" data-layout-ignore>
+          <span class="s2-dot"></span><span class="s2-dot"></span><span class="s2-dot"></span>
+        </div>
+        <span class="s2-win-url">Website-Form-Example.html</span>
+      </div>
+      <div class="s2-form-body">
+        <div class="s2-form-grid">
+          <div class="s2-field">
+            <div class="s2-field-label">Name *</div>
+            <div class="s2-field-val">Alex Example</div>
+          </div>
+          <div class="s2-field">
+            <div class="s2-field-label">Company</div>
+            <div class="s2-field-val">Example Bakery</div>
+          </div>
+          <div class="s2-field">
+            <div class="s2-field-label">Service</div>
+            <div class="s2-field-val">Site redesign</div>
+          </div>
+          <div class="s2-field">
+            <div class="s2-field-label">Budget</div>
+            <div class="s2-field-val">$3k - $5k</div>
+          </div>
+        </div>
+        <div class="s2-form-footer">
+          <span class="s2-honeypot-note">Honeypot spam check</span>
+          <div id="s2-submit-btn" class="s2-submit-btn">Send enquiry</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real nodes & edges from Workflows/01-Website-Lead-Capture.json -->
+    <div id="s2-graph-wrap" class="s2-graph-wrap" data-beat="wf01-nodes">
+      <div class="s2-graph-head">
+        <span class="s2-graph-file">01-Website-Lead-Capture.json</span>
+        <span id="s2-exec-status" class="s2-graph-badge">ACTIVE</span>
+      </div>
+
+      <div class="s2-nodes-canvas">
+        <svg class="s2-svg-edges" viewBox="0 0 788 334" fill="none" data-layout-ignore>
+          <!-- Static base edges -->
+          <path d="M 356 46 L 432 46" stroke="#2D4A73" stroke-width="4" />
+          <path d="M 610 92 C 610 124, 178 114, 178 148" stroke="#2D4A73" stroke-width="4" />
+          <path d="M 356 194 L 432 194" stroke="#2D4A73" stroke-width="4" />
+          <!-- Live animated signal traces -->
+          <path id="s2-edge-1" d="M 356 46 L 432 46" stroke="#5EEAD4" stroke-width="5" stroke-dasharray="100" stroke-dashoffset="100" />
+          <path id="s2-edge-2" d="M 610 92 C 610 124, 178 114, 178 148" stroke="#5EEAD4" stroke-width="5" stroke-dasharray="560" stroke-dashoffset="560" />
+          <path id="s2-edge-3" d="M 356 194 L 432 194" stroke="#5EEAD4" stroke-width="5" stroke-dasharray="100" stroke-dashoffset="100" />
+        </svg>
+
+        <div id="s2-n1" class="s2-node" style="left: 0; top: 0">
+          <div class="s2-node-type">WEBHOOK</div>
+          <div class="s2-node-name">Form Webhook</div>
+        </div>
+        <div id="s2-n2" class="s2-node" style="left: 432px; top: 0">
+          <div class="s2-node-type">CODE NODE</div>
+          <div class="s2-node-name">Validate &amp; Clean</div>
+        </div>
+        <div id="s2-n3" class="s2-node" style="left: 0; top: 148px">
+          <div class="s2-node-type">GOOGLE SHEETS</div>
+          <div class="s2-node-name">Append to Leads</div>
+        </div>
+        <div id="s2-n4" class="s2-node" style="left: 432px; top: 148px">
+          <div class="s2-node-type">GMAIL ALERT</div>
+          <div class="s2-node-name">Email Owner</div>
+        </div>
+
+        <div id="s2-toast" class="s2-result-toast">
+          <span class="s2-toast-text">Leads Sheet + Gmail Sent</span>
+          <span class="s2-toast-text">200 OK</span>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s2-cursor" class="s2-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path
+        d="M10 6L38 22L24 26L18 40L10 6Z"
+        fill="#0F172A"
+        stroke="#FFFFFF"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <div id="s2-curtain" class="s2-curtain-navy" data-layout-ignore></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    // Immediate Frame 0 initial states
+    gsap.set("#s2-title", { opacity: 0, y: 24 });
+    gsap.set("#s2-form-card", { opacity: 0, y: 24 });
+    gsap.set("#s2-graph-wrap", { opacity: 0, y: 28 });
+    gsap.set("#s2-toast", { opacity: 0, y: 14 });
+    gsap.set("#s2-cursor", { x: 960, y: 880, opacity: 0 });
+    gsap.set("#s2-curtain", { clipPath: "inset(0% 0% 0% 100%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Clean entrance
+    tl.to("#s2-title", { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.06);
+    tl.to("#s2-form-card", { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.14);
+    tl.to("#s2-graph-wrap", { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.24);
+
+    // Cursor enters & clicks "Send enquiry" at 0.92s (4.32s global -> synced with audio 4.35s!)
+    tl.to("#s2-cursor", { opacity: 1, x: 782, y: 726, duration: 0.44, ease: "power3.out" }, 0.46);
+    tl.to("#s2-submit-btn", { scale: 0.94, duration: 0.06, ease: "power2.in" }, 0.92);
+    tl.to("#s2-submit-btn", { scale: 1.0, backgroundColor: "#2A9D8F", duration: 0.16, ease: "power2.out" }, 0.98);
+    tl.to("#s2-cursor", { opacity: 0, x: 850, y: 768, duration: 0.24, ease: "power2.in" }, 1.18);
+
+    // Real 4-node execution cascade (4.70s..6.28s global = 1.30s..2.88s local!)
+    tl.to("#s2-n1", { borderColor: "#5EEAD4", backgroundColor: "#123446", duration: 0.20 }, 1.24);
+    tl.to("#s2-edge-1", { strokeDashoffset: 0, duration: 0.34, ease: "power2.inOut" }, 1.36);
+
+    tl.to("#s2-n2", { borderColor: "#5EEAD4", backgroundColor: "#123446", duration: 0.20 }, 1.74);
+    tl.to("#s2-edge-2", { strokeDashoffset: 0, duration: 0.42, ease: "power2.inOut" }, 1.86);
+
+    tl.to("#s2-n3", { borderColor: "#5EEAD4", backgroundColor: "#123446", duration: 0.20 }, 2.28);
+    tl.to("#s2-edge-3", { strokeDashoffset: 0, duration: 0.32, ease: "power2.inOut" }, 2.40);
+
+    tl.to("#s2-n4", { borderColor: "#5EEAD4", backgroundColor: "#123446", duration: 0.20 }, 2.76);
+    tl.to("#s2-toast", { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.94);
+
+    // Clean horizontal wipe into Scene 3 (Deep Studio Navy)
+    tl.fromTo(
+      "#s2-curtain",
+      { clipPath: "inset(0% 0% 0% 100%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.inOut" },
+      4.44
+    );
+
+    window.__timelines["scene-02-leads"] = tl;
+    tl.seek(0);
+  </script>
+</template>

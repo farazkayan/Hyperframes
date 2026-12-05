@@ -1,0 +1,11 @@
+{
+  "name": "solo-web-studio-promo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vertical 9:16 commercial product launch video for Solo Web Studio Automation Pack",
+  "scripts": {
+    "preview": "npx hyperframes preview",
+    "check": "npx hyperframes check --safe-zone reels",
+    "render": "npx hyperframes render -o ../../exports/solo_web_studio_promo.mp4 --quality looks --workers 1"
+  }
+}
