@@ -1,0 +1,6 @@
+{
+  "name": "HyperFrames Video Workspace",
+  "description": "Reusable HyperFrames AI-assisted video editing environment, starter projects, conventions, and verification scripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

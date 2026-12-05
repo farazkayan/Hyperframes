@@ -1,0 +1,689 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s2-sp-2, #s2-sp-3, #s2-sp-4, #s2-sp-5, #s2-sp-6\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s2-sp-2, #s2-sp-3, #s2-sp-4, #s2-sp-5, #s2-sp-6",
+        "dataAttributes": {},
+        "sourceFile": "/app/applet/hyperframes-workspace/projects/apothecary-promo/compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s2-id-2, #s2-id-3, #s2-id-4, #s2-id-5, #s2-id-6\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s2-id-2, #s2-id-3, #s2-id-4, #s2-id-5, #s2-id-6",
+        "dataAttributes": {},
+        "sourceFile": "/app/applet/hyperframes-workspace/projects/apothecary-promo/compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s3-proof\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s3-proof",
+        "dataAttributes": {},
+        "sourceFile": "/app/applet/hyperframes-workspace/projects/apothecary-promo/compositions/scene-03-system.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.12s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s4-soap-panel\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s4-soap-panel",
+        "dataAttributes": {},
+        "sourceFile": "/app/applet/hyperframes-workspace/projects/apothecary-promo/compositions/scene-04-applications.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s4-kicker-soap\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s4-kicker-soap",
+        "dataAttributes": {},
+        "sourceFile": "/app/applet/hyperframes-workspace/projects/apothecary-promo/compositions/scene-04-applications.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 1.073,
+        "selector": "#s1-head-before",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 125,
+          "top": 345,
+          "right": 595.31,
+          "bottom": 468,
+          "width": 470.31,
+          "height": 123
+        },
+        "containerSelector": "#s1-head-after",
+        "text": "Blank glass.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-var-text": "hookBefore"
+        },
+        "sourceFile": "compositions/scene-01-hook.html",
+        "bbox": {
+          "x": 125,
+          "y": 345,
+          "width": 470.31,
+          "height": 123
+        },
+        "firstSeen": 1.073,
+        "lastSeen": 1.073,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.073
+        ]
+      }
+    ],
+    "duration": 24,
+    "samples": [
+      1.333,
+      4,
+      6.667,
+      9.333,
+      12,
+      14.667,
+      17.333,
+      20,
+      22.667
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.333,
+      6.667,
+      12,
+      17.333,
+      22.667
+    ],
+    "checked": 18,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOT-001 · Lavender\" (3 words) is on screen 0.50 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOT-001 · Lavender",
+        "selector": "#s2-id-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 177,
+          "y": 1189.8,
+          "width": 333.66,
+          "height": 41
+        },
+        "time": 3.867,
+        "words": 3,
+        "seconds": 0.5,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 3.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.875,
+            "opacity": 0.51,
+            "heightPx": 41
+          },
+          {
+            "time": 4,
+            "opacity": 0.97,
+            "heightPx": 41
+          },
+          {
+            "time": 4.125,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 4.25,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 4.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOT-002 · Chamomile\" (3 words) is on screen 0.60 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOT-002 · Chamomile",
+        "selector": "#s2-id-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 177,
+          "y": 1181,
+          "width": 352.19000000000005,
+          "height": 41
+        },
+        "time": 4.367,
+        "words": 3,
+        "seconds": 0.602,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 4,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.375,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 4.5,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 4.625,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 4.75,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 4.875,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOT-003 · Eucalyptus\" (3 words) is on screen 0.60 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOT-003 · Eucalyptus",
+        "selector": "#s2-id-3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 177,
+          "y": 1181,
+          "width": 370.73,
+          "height": 41
+        },
+        "time": 4.969,
+        "words": 3,
+        "seconds": 0.602,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 4.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.5,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.875,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOT-007 · Calendula\" (3 words) is on screen 0.60 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOT-007 · Calendula",
+        "selector": "#s2-id-4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 177,
+          "y": 1181,
+          "width": 352.19000000000005,
+          "height": 41
+        },
+        "time": 5.57,
+        "words": 3,
+        "seconds": 0.602,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 5.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.625,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.75,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 5.875,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.125,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOT-014 · Fern Frond\" (4 words) is on screen 0.53 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOT-014 · Fern Frond",
+        "selector": "#s2-id-5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 177,
+          "y": 1181,
+          "width": 370.73,
+          "height": 41
+        },
+        "time": 6.172,
+        "words": 4,
+        "seconds": 0.531,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 5.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.25,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.375,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.5,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.625,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOT-029 · Peony\" (3 words) is on screen 0.70 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOT-029 · Peony",
+        "selector": "#s2-id-6",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-02-botanicals.html",
+        "bbox": {
+          "x": 177,
+          "y": 1181,
+          "width": 278.05,
+          "height": 41
+        },
+        "time": 6.703,
+        "words": 3,
+        "seconds": 0.703,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 6.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.75,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 6.875,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 7,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 7.125,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 7.25,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 7.375,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 7.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.13 s (17.25–20.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 17.25,
+        "seconds": 3.125,
+        "floorSeconds": 3,
+        "until": 20.375
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 192
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
