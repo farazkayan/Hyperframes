@@ -56,3 +56,23 @@
 - **Source Product Folder Contents:** `/product_folders/` contained an already-extracted subset of `Studio Pro Pack` (2 native `2048 × 2048` Warm Espresso PNGs: `PRO-002`, `PRO-003`; the 11-page `Visual-Asset-Catalog.pdf`; and `Studio-Pro-Commercial-License.txt/.pdf`) rather than a ZIP archive of individual SVG/EPS files. All original files in `/product_folders/` were left completely untouched, and the individual botanical, packaging, badge, and frame PNGs used in the promo were extracted cleanly at 300 DPI from the official `Visual-Asset-Catalog.pdf`. If you drop the native vector `.svg` files into `assets/product/` later, you can swap any `<img>` directly for lossless vector scaling.
 - **Conceptual Mockup Labeling:** Because the source pack includes digital illustration/frame assets rather than pre-rendered 3D packaging photos, every packaging application in Scenes 1, 3, and 4 is subtly and honestly labeled `CONCEPT`.
 - **Weakest Remaining Opportunity:** Scene 4's candle jar and soap box are 2D photographic composites with cylindrical lighting overlays rather than true 3D curved-mesh wraps; if you later want subtle 3D bottle rotation, exporting a short WebGL/Blender vessel turntable and dropping it into `assets/studio/` is a clean drop-in upgrade.
+
+---
+
+## 6. Revision 2 — Mockup Realism & Stronger Opening Hook
+
+### Photorealistic Surface Integration (`scripts/bake-mockups.mjs` + `assets/mockups/`)
+- **Amber Dropper Bottle (`scene-01-hook.html`):** Replaced flat rectangular CSS labels with a true 3D cylindrical projection calibrated to the bottle's measured silhouette (`cx = 451.5`, `R = 71 px`, downward elliptical bow `sag = 10.5 px`, exact `1.141` isometric unwrapped aspect ratio so typography and `PRO-002`/`PRO-003` linework keep true proportions). Cotton paper grain, left-key daylight falloff, warm right-side studio shadow, subtle bottom contact AO, and wraparound side micro-copy now curve around the glass cylinder and disappear cleanly at `±81.5°` inside the dark amber glass rim.
+- **Stoneware Candle Jar (`scene-04-applications.html` Beat 4A):** Projected `PRO-003` + `BOT-002` + `SOLSTICE` + `BAD-003` onto the jar's measured `21.7°` tilted cylinder (`R = 162 px` with subtle rounded bottom taper, `sag = 57 px` matching the ceramic rim ellipse, exact `1.368` isometric aspect ratio), micro-displaced by the real stoneware clay texture and shaded directly from the jar's actual left-to-right luminance gradient.
+- **Natural Kraft Soap Box (`scene-04-applications.html` Beat 4B):** Mapped `LBL-009` + `BOT-009` + `TERRA` + `BAD-002`/`BAD-009` across the exact 4 measured corners of the front box face (`0.600` isometric aspect ratio), modulated with actual kraft wood-pulp fiber breakup and a hairline letterpress deboss catchlight catching the left window light.
+
+### Upgraded 3-Beat Opening Hook (`0.0–3.6s`)
+- **0.00–0.78s (`Raw glass?`):** Opens macro-tight on the amber bottle as a curved 3D cream filigree blueprint (`PRO-002` + `BOT-001` + registration ticks) snaps onto the glass at `0.14s`, paired with a subtle glass resonance ping & registration tick (`0.15s`).
+- **0.80–1.96s (`Boutique brand.`):** Camera pulls back smoothly as the curved warm cotton *VERDANT* label wraps outward around the cylinder (`0.80s`), locked to a warm felt thump + cotton-paper snap (`0.83s`).
+- **1.98–3.24s (`Two brands. One kit.`):** Unexpected second transformation sweeps the exact same curved bottle into a deep Botanical Sage *SOLIS* brand (`PRO-003` + `BOT-003`, synced to a wood-stamp press + linen sweep at `2.01s`), creating an immediate curiosity gap and color-matching directly into Scene 2's Botanical Sage arches (`3.24s`).
+
+### Revision 2 Verification
+- `hyperframes check --safe-zone reels` (Chrome active): **0 errors, 0 warnings** across all 6 checks (`lint`, `runtime`, `layout`, `contrast`, `craft`, `audio`).
+- Final MP4 (`apothecary_promo.mp4`): `1080 × 1920`, `30 fps`, `24.0s`, `9.8 MB` (`3.44 Mbps` H.264 `yuv420p` + AAC 48 kHz stereo), **`-15.0 LUFS`**, **`3.3 LU` LRA**, **`-2.7 dBFS` true peak**.
+- Decoded MP4 frames (`0.42s`, `1.45s`, `2.65s`, `9.90s`, `13.20s`, `15.30s`) visually inspected and verified glitch-free.
+

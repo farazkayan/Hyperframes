@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "0973b380-cec8-4920-b57f-9844d9f1f5a1",
-  "currentRevision": "b3b9b1a3-a287-43a3-8805-bfe4e9d87f53",
+  "currentRevision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -11,50 +11,6 @@
     "CLAUDE.md": {
       "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
       "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
-    },
-    "_extraction/catalog-page-01.png": {
-      "hash": "7bd7dcbc9e8bcbe54528621844598f8abac99202a4f6d7526c6140fd45f9473a",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/7b/7bd7dcbc9e8bcbe54528621844598f8abac99202a4f6d7526c6140fd45f9473a"
-    },
-    "_extraction/catalog-page-02.png": {
-      "hash": "ba70c5a45f1e4ff3dcf0beb9d1fbdd22548ae9f5128b44854909b1865045105b",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/ba/ba70c5a45f1e4ff3dcf0beb9d1fbdd22548ae9f5128b44854909b1865045105b"
-    },
-    "_extraction/catalog-page-03.png": {
-      "hash": "73a1a4ce4a90b0364a97889002691350e050c5ee3f658fe38d23b813ad22b4b0",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/73/73a1a4ce4a90b0364a97889002691350e050c5ee3f658fe38d23b813ad22b4b0"
-    },
-    "_extraction/catalog-page-04.png": {
-      "hash": "6998e7f59ceb17b54888b431b4fd9b6451c0e749d6a6e6c20a866dfc6afe0906",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/69/6998e7f59ceb17b54888b431b4fd9b6451c0e749d6a6e6c20a866dfc6afe0906"
-    },
-    "_extraction/catalog-page-05.png": {
-      "hash": "ba5647b9df1743ec8a58b224b20f1c049f5cfe2dbf02d1be95faf6628212f249",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/ba/ba5647b9df1743ec8a58b224b20f1c049f5cfe2dbf02d1be95faf6628212f249"
-    },
-    "_extraction/catalog-page-06.png": {
-      "hash": "211cef5d9cc5ea3f9f434cd19ee6c46c58d35ac1a5c0035f36665484cf472f7b",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/21/211cef5d9cc5ea3f9f434cd19ee6c46c58d35ac1a5c0035f36665484cf472f7b"
-    },
-    "_extraction/catalog-page-07.png": {
-      "hash": "718f0bb3e2115fd44b45fb3568aa2515ef3ae180be64a4516523ef6f3a3d3f0b",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/71/718f0bb3e2115fd44b45fb3568aa2515ef3ae180be64a4516523ef6f3a3d3f0b"
-    },
-    "_extraction/catalog-page-08.png": {
-      "hash": "2ff354ec521ce4b224df5acd6cdc0b5e31e465daef992ef46a66ba91d9ddd2ac",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/2f/2ff354ec521ce4b224df5acd6cdc0b5e31e465daef992ef46a66ba91d9ddd2ac"
-    },
-    "_extraction/catalog-page-09.png": {
-      "hash": "0605365df045b78970508b6faf223542f882a5694708676fafbce562aa7bf068",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/06/0605365df045b78970508b6faf223542f882a5694708676fafbce562aa7bf068"
-    },
-    "_extraction/catalog-page-10.png": {
-      "hash": "8596ff5bc7d186faf6386e631f8e0fb1500297a973a6a2299a90da0a3d55b91d",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/85/8596ff5bc7d186faf6386e631f8e0fb1500297a973a6a2299a90da0a3d55b91d"
-    },
-    "_extraction/catalog-page-11.png": {
-      "hash": "05bf2d2c3ebbc6daf59c54a218b771320c9e2df397984e37058aff5c19999b1d",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/05/05bf2d2c3ebbc6daf59c54a218b771320c9e2df397984e37058aff5c19999b1d"
     },
     "assets/product/BAD-001-espresso.png": {
       "hash": "8a3c82fae8829341ab646b6b3d8b3c62f21a66be98670e558bb50a04c5ce8d5c",
@@ -225,8 +181,8 @@
       "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/4c/4c4e9338ef65bcc7c91a8175b297c08562bd7028ed7d74e934363abd5798a9e6"
     },
     "compositions/scene-01-hook.html": {
-      "hash": "1b315277ded6c5b378db042018ed14fe89c40d24a7ab03ab03493daf74fc82b2",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/1b/1b315277ded6c5b378db042018ed14fe89c40d24a7ab03ab03493daf74fc82b2"
+      "hash": "a3d6773ff0d52ecb28dadc1b5e106402c1e270785512e159ac5d6ca6e957271b",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/a3/a3d6773ff0d52ecb28dadc1b5e106402c1e270785512e159ac5d6ca6e957271b"
     },
     "compositions/scene-02-botanicals.html": {
       "hash": "95ac57ae2bca0245d53a038370f213c10f8817930eeb1630f24d7d549ac0b9e1",
@@ -237,8 +193,8 @@
       "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/02/025af7f15bc62d813767aafcbf7a6fac5e282cfa89ac81a96e44be35507b653d"
     },
     "compositions/scene-04-applications.html": {
-      "hash": "a45407946f9bb0b12a72196808b8978f40018aa7fc57ee4b8709992e8f0a4a7d",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/a4/a45407946f9bb0b12a72196808b8978f40018aa7fc57ee4b8709992e8f0a4a7d"
+      "hash": "0ee855a6464b8903a88e66c04a4e3b658410b38ea88f304db9a31d7421e42a9f",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/0e/0ee855a6464b8903a88e66c04a4e3b658410b38ea88f304db9a31d7421e42a9f"
     },
     "compositions/scene-05-collection.html": {
       "hash": "a7653135046f8ace9f40aef4c024770d192861bb54898f53c54bebf10c410f52",
@@ -253,8 +209,8 @@
       "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "89f985139159458dcd7bb64ba277ca99e9a73c18c99d5541fec90c0b4f73cf32",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/89/89f985139159458dcd7bb64ba277ca99e9a73c18c99d5541fec90c0b4f73cf32"
+      "hash": "0b3ae00412df43ae118fa7c81cbdd8765b81a6e968ae197e04dfb61d8d7bc596",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/0b/0b3ae00412df43ae118fa7c81cbdd8765b81a6e968ae197e04dfb61d8d7bc596"
     },
     "meta.json": {
       "hash": "d71e812f7c4f90b86602d02460738eea9390fb4402b18fde3b03b11499a28324",
@@ -264,17 +220,53 @@
       "hash": "9f52313cce7bee2579b4ff511093113b8045df9ec4e81e6eeb2acc0982998dbc",
       "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/9f/9f52313cce7bee2579b4ff511093113b8045df9ec4e81e6eeb2acc0982998dbc"
     },
-    "_extraction/soundtrack-raw.wav": {
-      "hash": "5475e72b66f709f861d8ab96210041b3aff605c685ea98a3438fbea8fe328ec0",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/54/5475e72b66f709f861d8ab96210041b3aff605c685ea98a3438fbea8fe328ec0"
-    },
     "assets/audio/apothecary-score.wav": {
-      "hash": "b949ab2af823c73b241bc3121f9e5e466a98c10d26b761a5c56d242707843cc5",
-      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/b9/b949ab2af823c73b241bc3121f9e5e466a98c10d26b761a5c56d242707843cc5"
+      "hash": "b1b6a5d15274904a144fed0a00a4f325bc9a381a08f6579905e342c40977c651",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/b1/b1b6a5d15274904a144fed0a00a4f325bc9a381a08f6579905e342c40977c651"
     },
     "STORYBOARD.md": {
       "hash": "6b0b4859c58fa1412dc2b017049f4431477cd8fea45138db78a8baccbef0cf01",
       "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/6b/6b0b4859c58fa1412dc2b017049f4431477cd8fea45138db78a8baccbef0cf01"
+    },
+    "apothecary_promo.mp4": {
+      "hash": "b2b60f3066be2fe28720fcb08f85abeb51922452999e2d5d7d84a9d489e238cd",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/b2/b2b60f3066be2fe28720fcb08f85abeb51922452999e2d5d7d84a9d489e238cd"
+    },
+    "assets/mockups/bottle-blueprint-warped.png": {
+      "hash": "e73d12015a367a306b5133eacc75e05b7e10fc8ddfe53d036daaad599288c265",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/e7/e73d12015a367a306b5133eacc75e05b7e10fc8ddfe53d036daaad599288c265"
+    },
+    "assets/mockups/bottle-solis-full-warped.png": {
+      "hash": "f3af021990d5614da82b74042e40e8b91e4409e8e733e7ef7caaf7d00ba0be57",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/f3/f3af021990d5614da82b74042e40e8b91e4409e8e733e7ef7caaf7d00ba0be57"
+    },
+    "assets/mockups/bottle-verdant-ink-warped.png": {
+      "hash": "d43405cf84fe9e9671c09df0890193457237ffd70a169856abf1fc641ca9b13f",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/d4/d43405cf84fe9e9671c09df0890193457237ffd70a169856abf1fc641ca9b13f"
+    },
+    "assets/mockups/bottle-verdant-paper-warped.png": {
+      "hash": "c6e609bb804d97ef05d1f298d562a2581fff29d05f0d6e411dc927520ac2b7b7",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/c6/c6e609bb804d97ef05d1f298d562a2581fff29d05f0d6e411dc927520ac2b7b7"
+    },
+    "assets/mockups/candle-solstice-warped.png": {
+      "hash": "3aad6b53d9f208a4cfbcbcf8bce67a5e00b42c7f914e57f467397145212404b4",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/3a/3aad6b53d9f208a4cfbcbcf8bce67a5e00b42c7f914e57f467397145212404b4"
+    },
+    "assets/mockups/soap-terra-warped.png": {
+      "hash": "7ced74a2dfc8302db702ac1dec64a6cb5ee1b1005533c4c84a71741b42df0c04",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/7c/7ced74a2dfc8302db702ac1dec64a6cb5ee1b1005533c4c84a71741b42df0c04"
+    },
+    "REVIEW.md": {
+      "hash": "4e40cedd274269d64f4c969f503217b9eea6781840662921b5a64c98b13db900",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/4e/4e40cedd274269d64f4c969f503217b9eea6781840662921b5a64c98b13db900"
+    },
+    "scripts/_baker.html": {
+      "hash": "cdbb995c2105e7ce9dca790f8ab9e2cc5979986ec95adc2bec5ebcfaab19ce7a",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/cd/cdbb995c2105e7ce9dca790f8ab9e2cc5979986ec95adc2bec5ebcfaab19ce7a"
+    },
+    "scripts/bake-mockups.mjs": {
+      "hash": "588a124f7becd2cc112896958d1bba86d980a4865ea24b15cd8c1bdd3a0d0871",
+      "content": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/58/588a124f7becd2cc112896958d1bba86d980a4865ea24b15cd8c1bdd3a0d0871"
     }
   },
   "revisions": {
@@ -346,12 +338,142 @@
           "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/6b/6b0b4859c58fa1412dc2b017049f4431477cd8fea45138db78a8baccbef0cf01"
         }
       }
+    },
+    "3e6034e3-988e-45f8-98d6-197d1d7160a0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796478040311,
+      "endedAt": 1796478040666,
+      "files": {
+        "_extraction/catalog-page-01.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/7b/7bd7dcbc9e8bcbe54528621844598f8abac99202a4f6d7526c6140fd45f9473a",
+          "after": null
+        },
+        "_extraction/catalog-page-02.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/ba/ba70c5a45f1e4ff3dcf0beb9d1fbdd22548ae9f5128b44854909b1865045105b",
+          "after": null
+        },
+        "_extraction/catalog-page-03.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/73/73a1a4ce4a90b0364a97889002691350e050c5ee3f658fe38d23b813ad22b4b0",
+          "after": null
+        },
+        "_extraction/catalog-page-04.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/69/6998e7f59ceb17b54888b431b4fd9b6451c0e749d6a6e6c20a866dfc6afe0906",
+          "after": null
+        },
+        "_extraction/catalog-page-05.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/ba/ba5647b9df1743ec8a58b224b20f1c049f5cfe2dbf02d1be95faf6628212f249",
+          "after": null
+        },
+        "_extraction/catalog-page-06.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/21/211cef5d9cc5ea3f9f434cd19ee6c46c58d35ac1a5c0035f36665484cf472f7b",
+          "after": null
+        },
+        "_extraction/catalog-page-07.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/71/718f0bb3e2115fd44b45fb3568aa2515ef3ae180be64a4516523ef6f3a3d3f0b",
+          "after": null
+        },
+        "_extraction/catalog-page-08.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/2f/2ff354ec521ce4b224df5acd6cdc0b5e31e465daef992ef46a66ba91d9ddd2ac",
+          "after": null
+        },
+        "_extraction/catalog-page-09.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/06/0605365df045b78970508b6faf223542f882a5694708676fafbce562aa7bf068",
+          "after": null
+        },
+        "_extraction/catalog-page-10.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/85/8596ff5bc7d186faf6386e631f8e0fb1500297a973a6a2299a90da0a3d55b91d",
+          "after": null
+        },
+        "_extraction/catalog-page-11.png": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/05/05bf2d2c3ebbc6daf59c54a218b771320c9e2df397984e37058aff5c19999b1d",
+          "after": null
+        },
+        "_extraction/soundtrack-raw.wav": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/54/5475e72b66f709f861d8ab96210041b3aff605c685ea98a3438fbea8fe328ec0",
+          "after": null
+        },
+        "apothecary_promo.mp4": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/b2/b2b60f3066be2fe28720fcb08f85abeb51922452999e2d5d7d84a9d489e238cd"
+        },
+        "assets/audio/apothecary-score.wav": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/b9/b949ab2af823c73b241bc3121f9e5e466a98c10d26b761a5c56d242707843cc5",
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/b1/b1b6a5d15274904a144fed0a00a4f325bc9a381a08f6579905e342c40977c651"
+        },
+        "assets/mockups/bottle-blueprint-warped.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/e7/e73d12015a367a306b5133eacc75e05b7e10fc8ddfe53d036daaad599288c265"
+        },
+        "assets/mockups/bottle-solis-full-warped.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/f3/f3af021990d5614da82b74042e40e8b91e4409e8e733e7ef7caaf7d00ba0be57"
+        },
+        "assets/mockups/bottle-verdant-ink-warped.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/d4/d43405cf84fe9e9671c09df0890193457237ffd70a169856abf1fc641ca9b13f"
+        },
+        "assets/mockups/bottle-verdant-paper-warped.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/c6/c6e609bb804d97ef05d1f298d562a2581fff29d05f0d6e411dc927520ac2b7b7"
+        },
+        "assets/mockups/candle-solstice-warped.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/3a/3aad6b53d9f208a4cfbcbcf8bce67a5e00b42c7f914e57f467397145212404b4"
+        },
+        "assets/mockups/soap-terra-warped.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/7c/7ced74a2dfc8302db702ac1dec64a6cb5ee1b1005533c4c84a71741b42df0c04"
+        },
+        "compositions/scene-01-hook.html": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/1b/1b315277ded6c5b378db042018ed14fe89c40d24a7ab03ab03493daf74fc82b2",
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/43/438ab8f832323bfe328d45290af5c018eaf74c3d58da46359c29341486c9d086"
+        },
+        "compositions/scene-04-applications.html": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/a4/a45407946f9bb0b12a72196808b8978f40018aa7fc57ee4b8709992e8f0a4a7d",
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/0e/0ee855a6464b8903a88e66c04a4e3b658410b38ea88f304db9a31d7421e42a9f"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/89/89f985139159458dcd7bb64ba277ca99e9a73c18c99d5541fec90c0b4f73cf32",
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/0b/0b3ae00412df43ae118fa7c81cbdd8765b81a6e968ae197e04dfb61d8d7bc596"
+        },
+        "REVIEW.md": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/4e/4e40cedd274269d64f4c969f503217b9eea6781840662921b5a64c98b13db900"
+        },
+        "scripts/_baker.html": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/cd/cdbb995c2105e7ce9dca790f8ab9e2cc5979986ec95adc2bec5ebcfaab19ce7a"
+        },
+        "scripts/bake-mockups.mjs": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/58/588a124f7becd2cc112896958d1bba86d980a4865ea24b15cd8c1bdd3a0d0871"
+        }
+      }
+    },
+    "fb61d86f-cfc9-4b7b-8098-75294fba1428": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796478169822,
+      "endedAt": 1796478169823,
+      "files": {
+        "compositions/scene-01-hook.html": {
+          "before": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/43/438ab8f832323bfe328d45290af5c018eaf74c3d58da46359c29341486c9d086",
+          "after": "/root/.cache/hyperframes/history/0973b380-cec8-4920-b57f-9844d9f1f5a1/blobs/a3/a3d6773ff0d52ecb28dadc1b5e106402c1e270785512e159ac5d6ca6e957271b"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": null,
-      "id": "a9ecc22c-dc5d-4e37-8144-0256eb45241f"
+      "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+      "id": "a9ec9dda-8b97-4bc8-a1b3-c632f3119654"
     },
     "revisions": {
       "3a56ae6c-44cf-411d-86d0-8bb7b8c8275a": [
@@ -425,6 +547,77 @@
           "status": "cleaned",
           "cleanedAfterRender": "c45d03e3-aa1f-4051-b51d-7dd27240396f"
         }
+      ],
+      "3e6034e3-988e-45f8-98d6-197d1d7160a0": [
+        {
+          "id": "0fc9738b-843f-494d-808f-5d20cf91c749",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "reels"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796478053918,
+          "contentHash": "a5d73ded0224a0b8cd86595e8fa214a1d9f16d8fd12963dda73e5b4f13e7e647",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "a411bd7e-f702-4977-9926-6cc45dba75bd"
+        }
+      ],
+      "fb61d86f-cfc9-4b7b-8098-75294fba1428": [
+        {
+          "id": "a9ec9dda-8b97-4bc8-a1b3-c632f3119654",
+          "scope": "project",
+          "report": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/artifacts/checks/a9ec9dda-8b97-4bc8-a1b3-c632f3119654.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "reels"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796478181390,
+          "contentHash": "d7d926a00505652be27d10a98d79624cba4f465cd92b825993626c023df51707",
+          "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+          "inputFingerprint": "c27cb2dd428b8af7270d9b2bb9c99c32f17e15b851735a252cb48f99f7065d2e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -465,8 +658,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "29304813-761a-487d-b2c1-edc1198ce05e-8"
+      "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+      "id": "1982117d-95ce-47ae-a881-76ce99fe5255-3"
     },
     "revisions": {
       "3a56ae6c-44cf-411d-86d0-8bb7b8c8275a": [
@@ -703,6 +896,210 @@
           "status": "cleaned",
           "cleanedAfterRender": "c45d03e3-aa1f-4051-b51d-7dd27240396f"
         }
+      ],
+      "3e6034e3-988e-45f8-98d6-197d1d7160a0": [
+        {
+          "scope": "full",
+          "id": "6cc45344-7e81-45c8-9be9-2b9074dde458-0",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2-snaps/frame-00-at-0.42s.png",
+          "time": 0.42,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478072441,
+          "contentHash": "45444fa9d25025b48ff176e872549457ad66bdf2f5d2723415ce26802fca3fbe",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6cc45344-7e81-45c8-9be9-2b9074dde458-1",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2-snaps/frame-01-at-1.45s.png",
+          "time": 1.45,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478072442,
+          "contentHash": "f68c428fa4fa575ddb78a4737429c74323e8ddda4e86f37c50a69393030dc267",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6cc45344-7e81-45c8-9be9-2b9074dde458-2",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2-snaps/frame-02-at-2.65s.png",
+          "time": 2.65,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478072442,
+          "contentHash": "f59d3842ab023ac4d8e3c019ff459863597048fec03a20c50d45a6eae66cc659",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6cc45344-7e81-45c8-9be9-2b9074dde458-3",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2-snaps/frame-03-at-13.2s.png",
+          "time": 13.2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478072442,
+          "contentHash": "58f28b6786a8575408c7f5bc7af0e203e600c71ba5fa2750f22b4b2c9f8de0c2",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6cc45344-7e81-45c8-9be9-2b9074dde458-4",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2-snaps/frame-04-at-15.3s.png",
+          "time": 15.3,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478072443,
+          "contentHash": "2f843924c555d5cf51e303146e70014cc986be60d82389bc07af5ece2b383736",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6cc45344-7e81-45c8-9be9-2b9074dde458-5",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2-snaps/frame-05-at-23.75s.png",
+          "time": 23.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478072443,
+          "contentHash": "2f33f922857e66aa0e833ed1a708d7bffa15c32f8e55f3e5fae8a34bd0d7adf7",
+          "revision": "3e6034e3-988e-45f8-98d6-197d1d7160a0",
+          "inputFingerprint": "c8a1c434a86edd9e211849c42f90041483865c2ae513f8bd66011c18f2f1a6cf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "fb61d86f-cfc9-4b7b-8098-75294fba1428": [
+        {
+          "scope": "full",
+          "id": "1982117d-95ce-47ae-a881-76ce99fe5255-0",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2b-snaps/frame-00-at-0.42s.png",
+          "time": 0.42,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478197203,
+          "contentHash": "ab77d73841be88396f45a6a23b01d1b81c6b9fe496bb4733255d1a974f8c3477",
+          "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+          "inputFingerprint": "c27cb2dd428b8af7270d9b2bb9c99c32f17e15b851735a252cb48f99f7065d2e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1982117d-95ce-47ae-a881-76ce99fe5255-1",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2b-snaps/frame-01-at-1.45s.png",
+          "time": 1.45,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478197204,
+          "contentHash": "0070b23ee24e03a59ff00e6e67d4edafd702d04a747117fc1984a8fcf90df9cf",
+          "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+          "inputFingerprint": "c27cb2dd428b8af7270d9b2bb9c99c32f17e15b851735a252cb48f99f7065d2e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1982117d-95ce-47ae-a881-76ce99fe5255-2",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2b-snaps/frame-02-at-2.65s.png",
+          "time": 2.65,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478197204,
+          "contentHash": "930647ffdd7c269e14199bdb7ecbe7bf1ed59c5d631e05eac809395ca52fc4af",
+          "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+          "inputFingerprint": "c27cb2dd428b8af7270d9b2bb9c99c32f17e15b851735a252cb48f99f7065d2e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1982117d-95ce-47ae-a881-76ce99fe5255-3",
+          "image": "/app/applet/hyperframes-workspace/projects/apothecary-promo/.hyperframes/v2b-snaps/frame-03-at-23.75s.png",
+          "time": 23.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796478197205,
+          "contentHash": "2f33f922857e66aa0e833ed1a708d7bffa15c32f8e55f3e5fae8a34bd0d7adf7",
+          "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428",
+          "inputFingerprint": "c27cb2dd428b8af7270d9b2bb9c99c32f17e15b851735a252cb48f99f7065d2e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -890,13 +1287,14 @@
   },
   "renders": {
     "latest": {
-      "id": "c45d03e3-aa1f-4051-b51d-7dd27240396f",
-      "completedAt": 1796476679328,
+      "id": "a411bd7e-f702-4977-9926-6cc45dba75bd",
+      "completedAt": 1796478432387,
       "output": "/app/applet/hyperframes-workspace/exports/apothecary_promo.mp4",
       "status": "completed",
-      "revision": "b3b9b1a3-a287-43a3-8805-bfe4e9d87f53"
+      "revision": "fb61d86f-cfc9-4b7b-8098-75294fba1428"
     },
     "retainedRevisions": [
+      "fb61d86f-cfc9-4b7b-8098-75294fba1428",
       "b3b9b1a3-a287-43a3-8805-bfe4e9d87f53"
     ]
   },

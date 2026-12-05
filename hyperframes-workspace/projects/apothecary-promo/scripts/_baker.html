@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Photorealistic 3D Mockup Baker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body style="margin:0;background:#111;color:#fff;font-family:monospace;">
+    <div id="status">Starting...</div>
+    <script>
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = (e) => reject(new Error("Failed to load " + src));
+          img.src = src;
+        });
+      }
+
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+
+      function smoothstep(edge0, edge1, x) {
+        const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+        return t * t * (3 - 2 * t);
+      }
+
+      // Deterministic hash for realistic cotton paper & ceramic fiber micro-grain
+      function hash2(x, y) {
+        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      function valueNoise(x, y) {
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = x - ix;
+        const fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy);
+        const b = hash2(ix + 1, iy);
+        const c = hash2(ix, iy + 1);
+        const d = hash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      // Laid cotton paper texture in UV space (foreshortens naturally with cylinder!)
+      function cottonGrain(u, v) {
+        const fine = valueNoise(u * 260, v * 260) - 0.5;
+        const laid = Math.sin(v * 680 + valueNoise(u * 35, v * 45) * 3.0) * 0.28;
+        const fiber = valueNoise(u * 90, v * 320) - 0.5;
+        return fine * 0.55 + laid * 0.25 + fiber * 0.35;
+      }
+
+      // Bilinear sample from RGBA Uint8ClampedArray
+      function sampleBilinear(data, w, h, fx, fy) {
+        if (fx < 0 || fy < 0 || fx >= w - 1 || fy >= h - 1) return [0, 0, 0, 0];
+        const x0 = Math.floor(fx);
+        const y0 = Math.floor(fy);
+        const tx = fx - x0;
+        const ty = fy - y0;
+        const i00 = (y0 * w + x0) * 4;
+        const i10 = i00 + 4;
+        const i01 = i00 + w * 4;
+        const i11 = i01 + 4;
+        const w00 = (1 - tx) * (1 - ty);
+        const w10 = tx * (1 - ty);
+        const w01 = (1 - tx) * ty;
+        const w11 = tx * ty;
+        return [
+          data[i00] * w00 + data[i10] * w10 + data[i01] * w01 + data[i11] * w11,
+          data[i00 + 1] * w00 + data[i10 + 1] * w10 + data[i01 + 1] * w01 + data[i11 + 1] * w11,
+          data[i00 + 2] * w00 + data[i10 + 2] * w10 + data[i01 + 2] * w01 + data[i11 + 2] * w11,
+          data[i00 + 3] * w00 + data[i10 + 3] * w10 + data[i01 + 3] * w01 + data[i11 + 3] * w11,
+        ];
+      }
+
+      // 2x2 supersampled bilinear lookup for razor-sharp curved linework
+      function sampleSS(data, w, h, fx, fy, dux, duy, dvx, dvy) {
+        let r = 0, g = 0, b = 0, a = 0;
+        const offs = [-0.25, 0.25];
+        for (let oy of offs) {
+          for (let ox of offs) {
+            const s = sampleBilinear(data, w, h, fx + ox * dux + oy * dvx, fy + ox * duy + oy * dvy);
+            // Premultiply for artifact-free alpha filtering
+            const al = s[3] / 255;
+            r += s[0] * al;
+            g += s[1] * al;
+            b += s[2] * al;
+            a += al;
+          }
+        }
+        a /= 4;
+        if (a <= 1e-4) return [0, 0, 0, 0];
+        return [r / (4 * a), g / (4 * a), b / (4 * a), a * 255];
+      }
+
+      function getImagePixels(img, w, h) {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        return ctx.getImageData(0, 0, w, h);
+      }
+
+      // Realistic cylindrical studio lighting matching blank-amber-bottle.jpg (key light left @ -44 deg)
+      function bottleLight(theta, v) {
+        const keyAngle = -0.76; // ~-44 deg (bright window key on camera-left)
+        const diff = Math.max(0, Math.cos(theta - keyAngle));
+        // Silky matte cotton Lambertian + Oren-Nayar studio wrap falloff
+        let shade = 0.44 + 0.59 * Math.pow(diff, 0.72);
+        // Subtle window soft-specular sheen on sunlit left flank
+        const spec = Math.exp(-Math.pow((theta + 0.72) / 0.42, 2)) * 0.065;
+        // Soft wide warm ambient bounce near far-right glass edge (no harsh vertical stripe)
+        const rimBounce = Math.exp(-Math.pow((theta - 1.38) / 0.36, 2)) * 0.055;
+        // Subtle grazing darkening right at extreme left wrap edge for 3D roundness
+        const leftEdgeRoll = 1.0 - 0.13 * smoothstep(-1.05, -1.42, theta);
+        // Gentle vertical ambient gradient (brighter top window light, warm travertine bounce at base)
+        const vert = 1.02 - 0.045 * v + 0.025 * smoothstep(0.75, 1.0, v);
+        const total = (shade + spec + rimBounce) * leftEdgeRoll * vert;
+        // Warm shadow color shift (neutral daylight left -> warm umber shadow right)
+        const shadowAmt = clamp(1.0 - diff, 0, 1);
+        return {
+          r: total * (1.0 + 0.028 * shadowAmt),
+          g: total * (1.0 - 0.020 * shadowAmt),
+          b: total * (1.0 - 0.072 * shadowAmt),
+          lum: total,
+        };
+      }
+
+      // True isometric unwrapped bottle aspect ratio: arc(163 deg)=404px / height=354px = 1.141 -> 1370x1200!
+      // Draw crisp flat texture for Bottle 1: VERDANT (Cream Cotton + PRO-002 + Lavender)
+      function buildVerdantInkTexture(imgs) {
+        const W = 1370, H = 1200;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+
+        // Subtle outer border hairline wrapping cleanly around the cylinder
+        ctx.strokeStyle = "rgba(63, 46, 33, 0.25)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 46, W - 72, H - 92);
+
+        // PRO-002 arched ingredient plaque centered with true 1:1 proportions
+        const pw = 660, ph = 810;
+        ctx.globalAlpha = 0.96;
+        ctx.drawImage(imgs.pro002, (W - pw) / 2, 118, pw, ph);
+
+        // BOT-001 Lavender sprig cleanly inside upper arch dome
+        const lw = 116, lh = 224;
+        ctx.globalAlpha = 0.98;
+        ctx.drawImage(imgs.lavender, (W - lw) / 2, 286, lw, lh);
+
+        // Brand typography inside PRO-002 rectangular plaque (true Playfair proportions!)
+        ctx.fillStyle = "#3B2B1E";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 62px "Playfair Display", serif';
+        ctx.fillText("VERDANT", W / 2, 654);
+
+        ctx.fillStyle = "#544030";
+        ctx.font = '400 24px "Space Mono", monospace';
+        ctx.fillText("CALM SERUM", W / 2, 722);
+
+        // Footing line below plaque
+        ctx.fillStyle = "#624E3D";
+        ctx.font = '400 24px "Space Mono", monospace';
+        ctx.fillText("NO. 04  ·  CONCEPT", W / 2, 1020);
+
+        // Authentic wraparound side details (foreshorten & vanish naturally around curved sides!)
+        ctx.save();
+        ctx.fillStyle = "rgba(63, 46, 33, 0.64)";
+        ctx.font = '400 20px "Space Mono", monospace';
+        ctx.textAlign = "left";
+        ctx.fillText("SMALL BATCH", 76, 360);
+        ctx.fillText("BOTANICAL OIL", 76, 396);
+        ctx.fillStyle = "rgba(63, 46, 33, 0.42)";
+        ctx.fillRect(76, 424, 152, 2.5);
+        ctx.fillStyle = "rgba(63, 46, 33, 0.62)";
+        ctx.fillText("LAVANDULA", 76, 460);
+        ctx.fillText("ANGUSTIFOLIA", 76, 496);
+        ctx.fillText("30 ML / 1 OZ", 76, 1018);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "rgba(63, 46, 33, 0.64)";
+        ctx.fillText("APOTHECARY", W - 76, 360);
+        ctx.fillText("STUDIO PRO", W - 76, 396);
+        ctx.fillStyle = "rgba(63, 46, 33, 0.42)";
+        ctx.fillRect(W - 228, 424, 152, 2.5);
+        ctx.fillStyle = "rgba(63, 46, 33, 0.62)";
+        ctx.fillText("COLD PRESSED", W - 76, 460);
+        ctx.fillText("PURE EXTRACT", W - 76, 496);
+        ctx.fillText("BATCH 04-A", W - 76, 1018);
+        ctx.restore();
+
+        return ctx.getImageData(0, 0, W, H);
+      }
+
+      // Draw crisp flat texture for Bottle Blueprint (Ghost architectural outline for 0.15s hook!)
+      function buildBlueprintTexture(imgs) {
+        const W = 1370, H = 1200;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+
+        // Dashed registration rules curving around the amber cylinder
+        ctx.strokeStyle = "rgba(244, 239, 226, 0.72)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 10]);
+        ctx.strokeRect(48, 56, W - 96, H - 112);
+        ctx.setLineDash([]);
+
+        // Centerline crosshair ticks
+        ctx.strokeStyle = "rgba(244, 239, 226, 0.88)";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 28, 56); ctx.lineTo(W / 2 + 28, 56);
+        ctx.moveTo(W / 2, 30); ctx.lineTo(W / 2, 84);
+        ctx.moveTo(W / 2 - 28, H - 56); ctx.lineTo(W / 2 + 28, H - 56);
+        ctx.moveTo(W / 2, H - 84); ctx.lineTo(W / 2, H - 30);
+        ctx.stroke();
+
+        // Luminous warm-cream PRO-002 filigree outline wrapped right onto the glass (1:1 proportions)
+        const pw = 660, ph = 810;
+        ctx.globalAlpha = 0.92;
+        ctx.drawImage(imgs.pro002Cream, (W - pw) / 2, 118, pw, ph);
+
+        // Lavender cream sprig inside arch
+        const lw = 116, lh = 224;
+        ctx.globalAlpha = 0.94;
+        ctx.drawImage(imgs.lavenderCream, (W - lw) / 2, 286, lw, lh);
+
+        // Micro spec code on curved glass
+        ctx.fillStyle = "rgba(244, 239, 226, 0.90)";
+        ctx.font = '400 24px "Space Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillText("PRO-002  +  BOT-001", W / 2, 1020);
+
+        return ctx.getImageData(0, 0, W, H);
+      }
+
+      // Draw crisp flat texture for Bottle 2: SOLIS (Deep Botanical Sage stock + Cream PRO-003 + Eucalyptus)
+      function buildSolisInkTexture(imgs) {
+        const W = 1370, H = 1200;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+
+        // Fine cream foil hairline border wrapping around the cylinder
+        ctx.strokeStyle = "rgba(244, 239, 226, 0.34)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 46, W - 72, H - 92);
+
+        // PRO-003 Cream decorative heritage frame centered with proud presence & true aspect ratio
+        const fw = 780, fh = 680;
+        ctx.globalAlpha = 0.95;
+        ctx.drawImage(imgs.pro003Cream, (W - fw) / 2, 200, fw, fh);
+
+        // BOT-003 Eucalyptus cream sprig cleanly inside upper cavity (zero border overlap!)
+        const ew = 104, eh = 122;
+        ctx.globalAlpha = 0.96;
+        ctx.drawImage(imgs.eucalyptusCream, (W - ew) / 2, 344, ew, eh);
+
+        // Brand typography inside PRO-003
+        ctx.fillStyle = "#F4EFE2";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 72px "Playfair Display", serif';
+        ctx.fillText("SOLIS", W / 2, 558);
+
+        ctx.fillStyle = "rgba(244, 239, 226, 0.88)";
+        ctx.font = '400 23px "Space Mono", monospace';
+        ctx.fillText("BOTANICAL OIL", W / 2, 628);
+
+        ctx.fillStyle = "rgba(244, 239, 226, 0.76)";
+        ctx.font = '400 24px "Space Mono", monospace';
+        ctx.fillText("NO. 07  ·  CONCEPT", W / 2, 1020);
+
+        // Wraparound cream micro-typography on left & right curved flanks
+        ctx.fillStyle = "rgba(244, 239, 226, 0.64)";
+        ctx.font = '400 19px "Space Mono", monospace';
+        ctx.textAlign = "left";
+        ctx.fillText("EUCALYPTUS", 76, 360);
+        ctx.fillText("GLOBULUS", 76, 394);
+        ctx.fillRect(76, 422, 136, 2);
+        ctx.fillText("WILD HARVEST", 76, 458);
+        ctx.fillText("30 ML / 1 OZ", 76, 1018);
+
+        ctx.textAlign = "right";
+        ctx.fillText("APOTHECARY", W - 76, 360);
+        ctx.fillText("EDITION 07", W - 76, 394);
+        ctx.fillRect(W - 212, 422, 136, 2);
+        ctx.fillText("PURE STEAM", W - 76, 458);
+        ctx.fillText("DISTILLED", W - 76, 492);
+        ctx.fillText("STUDIO PRO", W - 76, 1018);
+
+        return ctx.getImageData(0, 0, W, H);
+      }
+
+      // Project a flat texture onto the amber bottle 3D cylinder (output 1792x2400 matching 2x photo)
+      function renderBottleLayer(mode, flatImgData) {
+        const OUT_W = 1792, OUT_H = 2400;
+        const c = document.createElement("canvas");
+        c.width = OUT_W;
+        c.height = OUT_H;
+        const ctx = c.getContext("2d");
+        const out = ctx.createImageData(OUT_W, OUT_H);
+        const dst = out.data;
+
+        // Exact measured cylinder parameters at 2x photo resolution (896x1200 -> 1792x2400)
+        const cx = 903.0;
+        const R = 142.0;
+        const sag = 21.0; // exact downward elliptical arc matching bottle base curve
+        const yTopCenter = 1444.0;
+        const yBotCenter = 1798.0;
+        const labelH = yBotCenter - yTopCenter; // 354px
+        // Wrap to 81.5 deg so ~2px of glossy dark amber glass rim frames the matte cotton paper!
+        const thetaMax = (81.5 * Math.PI) / 180;
+        const sinMax = Math.sin(thetaMax);
+
+        const fw = flatImgData ? flatImgData.width : 1370;
+        const fh = flatImgData ? flatImgData.height : 1200;
+        const fdata = flatImgData ? flatImgData.data : null;
+
+        // Scan only bounding box around bottle body
+        const xMin = Math.floor(cx - R - 4);
+        const xMax = Math.ceil(cx + R + 4);
+        const yMin = Math.floor(yTopCenter - sag - 8);
+        const yMax = Math.ceil(yBotCenter + 14);
+
+        for (let y = yMin; y <= yMax; y++) {
+          for (let x = xMin; x <= xMax; x++) {
+            const ux = (x - cx) / R;
+            const absUx = Math.abs(ux);
+            if (absUx >= sinMax + 0.015) continue;
+
+            // Smooth anti-aliased edge at exact bottle silhouette wrap boundary
+            const edgeMask = 1.0 - smoothstep(sinMax - 0.022, sinMax + 0.008, absUx);
+            if (edgeMask <= 0.001) continue;
+
+            const clampedUx = clamp(ux, -0.999, 0.999);
+            const theta = Math.asin(clampedUx);
+            const cosT = Math.cos(theta);
+
+            // Curved vertical coordinate (top & bottom label borders bow downward in center!)
+            const yOffset = sag * (1.0 - cosT);
+            const yCurvedTop = yTopCenter - yOffset;
+            const yCurvedBot = yBotCenter - yOffset;
+            const v = (y - yCurvedTop) / labelH;
+
+            // Subtle warm contact shadow on amber glass directly beneath bottom paper edge
+            if ((mode === "verdant-paper" || mode === "solis-full") && v > 1.0 && v < 1.028) {
+              const shadowAlpha = (1.0 - smoothstep(1.0, 1.028, v)) * 0.42 * edgeMask;
+              const idx = (y * OUT_W + x) * 4;
+              dst[idx] = 24;
+              dst[idx + 1] = 12;
+              dst[idx + 2] = 4;
+              dst[idx + 3] = Math.round(shadowAlpha * 255);
+              continue;
+            }
+
+            if (v < -0.006 || v > 1.006) continue;
+            const vMask = smoothstep(-0.005, 0.005, v) * (1.0 - smoothstep(0.995, 1.005, v));
+            const alphaMask = edgeMask * vMask;
+            if (alphaMask <= 0.001) continue;
+
+            const u = 0.5 + theta / (2.0 * thetaMax);
+            const light = bottleLight(theta, clamp(v, 0, 1));
+            const idx = (y * OUT_W + x) * 4;
+
+            // Derivative of u with respect to screen x for proper anisotropic supersampling!
+            const dux = (fw / (2.0 * thetaMax)) / (R * Math.max(0.18, cosT));
+            const dvy = fh / labelH;
+
+            if (mode === "blueprint") {
+              const s = sampleSS(fdata, fw, fh, u * (fw - 1), clamp(v, 0, 1) * (fh - 1), dux, 0, 0, dvy);
+              if (s[3] < 1) continue;
+              // Modulate glow slightly with cylinder curve so it sits physically on the glass
+              const glassGlow = 0.58 + 0.48 * Math.pow(cosT, 0.55) * light.lum;
+              dst[idx] = clamp(Math.round(s[0] * Math.min(1.08, glassGlow)), 0, 255);
+              dst[idx + 1] = clamp(Math.round(s[1] * Math.min(1.08, glassGlow)), 0, 255);
+              dst[idx + 2] = clamp(Math.round(s[2] * Math.min(1.06, glassGlow)), 0, 255);
+              dst[idx + 3] = clamp(Math.round(s[3] * alphaMask * (0.45 + 0.55 * cosT)), 0, 255);
+              continue;
+            }
+
+            if (mode === "verdant-paper") {
+              // Tactile warm cotton paper stock (#F3EDE1) with UV-warped cotton fibers
+              const grain = cottonGrain(u, clamp(v, 0, 1));
+              let pr = 243 + grain * 11;
+              let pg = 237 + grain * 10;
+              let pb = 225 + grain * 9;
+
+              // Subtle paper cut-edge catchlight along top curved edge (lit from left-top window)
+              const topBevel = (1.0 - smoothstep(0.0, 0.009, v)) * (0.09 * Math.max(0, Math.cos(theta + 0.6)));
+              // Micro edge darkening right at bottom paper bevel
+              const botBevel = smoothstep(0.988, 1.0, v) * 0.08;
+
+              const rOut = pr * light.r * (1.0 + topBevel - botBevel);
+              const gOut = pg * light.g * (1.0 + topBevel - botBevel);
+              const bOut = pb * light.b * (1.0 + topBevel - botBevel);
+
+              dst[idx] = clamp(Math.round(rOut), 0, 255);
+              dst[idx + 1] = clamp(Math.round(gOut), 0, 255);
+              dst[idx + 2] = clamp(Math.round(bOut), 0, 255);
+              dst[idx + 3] = clamp(Math.round(alphaMask * 255), 0, 255);
+              continue;
+            }
+
+            if (mode === "verdant-ink") {
+              const s = sampleSS(fdata, fw, fh, u * (fw - 1), clamp(v, 0, 1) * (fh - 1), dux, 0, 0, dvy);
+              if (s[3] < 1) continue;
+              // Letterpress ink micro-absorption from paper fibers
+              const grain = cottonGrain(u, clamp(v, 0, 1));
+              const inkBreakup = clamp(1.0 - Math.max(0, grain) * 0.14, 0.85, 1.0);
+              // Lit ink picks up slight ambient bounce on sunlit left, deepens into warm shadow on right
+              dst[idx] = clamp(Math.round(s[0] * light.r), 0, 255);
+              dst[idx + 1] = clamp(Math.round(s[1] * light.g), 0, 255);
+              dst[idx + 2] = clamp(Math.round(s[2] * light.b), 0, 255);
+              dst[idx + 3] = clamp(Math.round(s[3] * alphaMask * inkBreakup), 0, 255);
+              continue;
+            }
+
+            if (mode === "solis-full") {
+              // Deep Botanical Sage cotton paper stock (#43523F) + cream foil/ink print
+              const grain = cottonGrain(u, clamp(v, 0, 1));
+              let pr = 67 + grain * 9;
+              let pg = 82 + grain * 10;
+              let pb = 63 + grain * 8;
+
+              const s = sampleSS(fdata, fw, fh, u * (fw - 1), clamp(v, 0, 1) * (fh - 1), dux, 0, 0, dvy);
+              const ia = (s[3] / 255) * clamp(1.0 - Math.max(0, grain) * 0.10, 0.88, 1.0);
+              // Blend cream foil/ink onto sage stock before studio lighting
+              pr = pr * (1 - ia) + s[0] * ia;
+              pg = pg * (1 - ia) + s[1] * ia;
+              pb = pb * (1 - ia) + s[2] * ia;
+
+              const topBevel = (1.0 - smoothstep(0.0, 0.009, v)) * (0.14 * Math.max(0, Math.cos(theta + 0.6)));
+              const botBevel = smoothstep(0.988, 1.0, v) * 0.10;
+
+              dst[idx] = clamp(Math.round(pr * light.r * (1.0 + topBevel - botBevel)), 0, 255);
+              dst[idx + 1] = clamp(Math.round(pg * light.g * (1.0 + topBevel - botBevel)), 0, 255);
+              dst[idx + 2] = clamp(Math.round(pb * light.b * (1.0 + topBevel - botBevel)), 0, 255);
+              dst[idx + 3] = clamp(Math.round(alphaMask * 255), 0, 255);
+            }
+          }
+        }
+        ctx.putImageData(out, 0, 0);
+        return c;
+      }
+
+      // Build flat screenprint texture for Stoneware Candle Jar (SOLSTICE) — exact 1.368 isometric ratio (1640x1200)
+      function buildCandleFlatTexture(imgs) {
+        const W = 1640, H = 1200;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+
+        // PRO-003 ornate heritage frame centered cleanly with exact proportions
+        ctx.globalAlpha = 0.94;
+        ctx.drawImage(imgs.pro003, 180, 40, 1280, 1120);
+
+        // BOT-002 Chamomile cleanly below the upper inner hairline of PRO-003 (zero border touch!)
+        ctx.globalAlpha = 0.96;
+        ctx.drawImage(imgs.chamomile, (W - 134) / 2, 314, 134, 134);
+
+        // Brand & subhead inside center cavity
+        ctx.fillStyle = "#3A2B1F";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 98px "Playfair Display", serif';
+        ctx.fillText("SOLSTICE", W / 2, 548);
+
+        ctx.fillStyle = "#4A392B";
+        ctx.font = '400 36px "Space Mono", monospace';
+        ctx.fillText("SOY CANDLE · CONCEPT", W / 2, 646);
+
+        // BAD-003 Hand-Poured badge cleanly inside lower cavity (well above bottom border!)
+        ctx.globalAlpha = 0.92;
+        ctx.drawImage(imgs.bad003, (W - 122) / 2, 706, 122, 122);
+
+        return ctx.getImageData(0, 0, W, H);
+      }
+
+      // Project onto exact 21.7-deg tilted Stoneware Candle Jar with real ceramic grain & lighting!
+      function renderCandleMockup(candlePhotoImg, flatImgData) {
+        const OUT_W = 1792, OUT_H = 2400;
+        const photoPix = getImagePixels(candlePhotoImg, OUT_W, OUT_H).data;
+
+        const c = document.createElement("canvas");
+        c.width = OUT_W;
+        c.height = OUT_H;
+        const ctx = c.getContext("2d");
+        const out = ctx.createImageData(OUT_W, OUT_H);
+        const dst = out.data;
+
+        // Exact measured stoneware jar parameters at 2x (896x1200 -> 1792x2400)
+        const cx = 899.0;
+        const R_top = 324.0;
+        const sagBase = 114.0; // exact rim downward elliptical sag
+        const yTopCenter = 1362.0; // cleanly below front rim lip (y=1276)
+        const yBotCenter = 1746.0; // cleanly above rounded base (y=1870)
+        const H_span = yBotCenter - yTopCenter; // 384px
+        const thetaMax = (50.0 * Math.PI) / 180; // graceful front ceramic wrap arc
+
+        const fw = flatImgData.width;
+        const fh = flatImgData.height;
+        const fdata = flatImgData.data;
+
+        const xMin = 590, xMax = 1210;
+        const yMin = 1280, yMax = 1785;
+
+        for (let y = yMin; y <= yMax; y++) {
+          // Subtle stoneware rounded bottom taper below y = 1580
+          const taperT = smoothstep(1580, 1860, y);
+          const Ry = R_top * (1.0 - 0.065 * taperT * taperT);
+          const sag = sagBase * (Ry / R_top);
+
+          for (let x = xMin; x <= xMax; x++) {
+            const ux = (x - cx) / Ry;
+            if (Math.abs(ux) >= Math.sin(thetaMax + 0.02)) continue;
+            const theta = Math.asin(clamp(ux, -0.999, 0.999));
+            if (Math.abs(theta) > thetaMax) continue;
+            const cosT = Math.cos(theta);
+
+            // Follow exact rim-parallel elliptical curve!
+            const yOffset = sag * (1.0 - cosT);
+            const vBase = (y + yOffset - yTopCenter) / H_span;
+            if (vBase < 0 || vBase > 1) continue;
+
+            const uBase = 0.5 + theta / (2.0 * thetaMax);
+
+            // Sample real underlying stoneware pixel + local micro-relief for displacement!
+            const pi = (y * OUT_W + x) * 4;
+            const pR = photoPix[pi];
+            const pG = photoPix[pi + 1];
+            const pB = photoPix[pi + 2];
+            const pLum = (0.299 * pR + 0.587 * pG + 0.114 * pB) / 255.0;
+
+            const piL = (y * OUT_W + (x - 2)) * 4;
+            const piR = (y * OUT_W + (x + 2)) * 4;
+            const piU = ((y - 2) * OUT_W + x) * 4;
+            const piD = ((y + 2) * OUT_W + x) * 4;
+            const gx = ((photoPix[piR] - photoPix[piL]) / 255.0);
+            const gy = ((photoPix[piD] - photoPix[piU]) / 255.0);
+
+            // Subtle ceramic grain micro-displacement
+            const fx = uBase * (fw - 1) + gx * 3.0;
+            const fy = vBase * (fh - 1) + gy * 3.0;
+
+            const dux = (fw / (2.0 * thetaMax)) / (Ry * Math.max(0.25, cosT));
+            const dvy = fh / H_span;
+            const s = sampleSS(fdata, fw, fh, fx, fy, dux, 0, 0, dvy);
+            if (s[3] < 1) continue;
+
+            // Physical matte kiln-fired ceramic ink integration
+            const inkR = s[0] / 255.0;
+            const inkG = s[1] / 255.0;
+            const inkB = s[2] / 255.0;
+
+            const matteLift = 0.095 * pLum * pLum;
+            const litR = (pR * (inkR * 0.88 + 0.12)) + matteLift * 255;
+            const litG = (pG * (inkG * 0.88 + 0.12)) + matteLift * 246;
+            const litB = (pB * (inkB * 0.88 + 0.12)) + matteLift * 232;
+
+            const claySpeck = clamp(1.0 - Math.abs(gx + gy) * 0.45, 0.86, 1.0);
+            const finalA = (s[3] / 255.0) * 0.91 * claySpeck * (0.82 + 0.18 * cosT);
+
+            dst[pi] = clamp(Math.round(litR), 0, 255);
+            dst[pi + 1] = clamp(Math.round(litG), 0, 255);
+            dst[pi + 2] = clamp(Math.round(litB), 0, 255);
+            dst[pi + 3] = clamp(Math.round(finalA * 255), 0, 255);
+          }
+        }
+        ctx.putImageData(out, 0, 0);
+        return c;
+      }
+
+      // Build flat letterpress texture for Kraft Soap Box (TERRA) — exact 0.600 isometric ratio (1080x1800)
+      function buildSoapFlatTexture(imgs) {
+        const W = 1080, H = 1800;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+
+        // LBL-009 Shield Crest centered with true 1:1 proportions
+        ctx.globalAlpha = 0.94;
+        ctx.drawImage(imgs.lbl009, (W - 540) / 2, 230, 540, 540);
+
+        // BOT-009 Olive branch cleanly centered inside shield
+        ctx.globalAlpha = 0.95;
+        ctx.drawImage(imgs.bot009, (W - 204) / 2, 392, 204, 204);
+
+        // TERRA serif + OAT & OLIVE · CONCEPT
+        ctx.fillStyle = "#36271C";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 124px "Playfair Display", serif';
+        ctx.fillText("TERRA", W / 2, 946);
+
+        ctx.fillStyle = "#453427";
+        ctx.font = '400 40px "Space Mono", monospace';
+        ctx.fillText("OAT & OLIVE · CONCEPT", W / 2, 1072);
+
+        // Subtle divider hairline
+        ctx.fillStyle = "rgba(63, 46, 33, 0.35)";
+        ctx.fillRect((W - 300) / 2, 1140, 300, 3);
+
+        // Two care badges (Handmade + Plastic-Free)
+        ctx.globalAlpha = 0.92;
+        ctx.drawImage(imgs.bad002, W / 2 - 232, 1206, 200, 200);
+        ctx.drawImage(imgs.bad009, W / 2 + 32, 1206, 200, 200);
+
+        return ctx.getImageData(0, 0, W, H);
+      }
+
+      // Perspective-map onto exact Kraft Soap Box front face with recycled pulp fiber & letterpress deboss!
+      function renderSoapMockup(soapPhotoImg, flatImgData) {
+        const OUT_W = 1792, OUT_H = 2400;
+        const photoPix = getImagePixels(soapPhotoImg, OUT_W, OUT_H).data;
+
+        const c = document.createElement("canvas");
+        c.width = OUT_W;
+        c.height = OUT_H;
+        const ctx = c.getContext("2d");
+        const out = ctx.createImageData(OUT_W, OUT_H);
+        const dst = out.data;
+
+        // Exact measured 4 corners of kraft soap box front face at 2x (896x1200 -> 1792x2400)
+        const xTL = 554, xTR = 1226, yTop = 706;
+        const xBL = 562, xBR = 1220, yBot = 1804;
+
+        // Art margins inside box front face
+        const uPadL = 0.08, uPadR = 0.92;
+        const vPadT = 0.06, vPadB = 0.92;
+
+        const fw = flatImgData.width;
+        const fh = flatImgData.height;
+        const fdata = flatImgData.data;
+
+        for (let y = yTop + 40; y <= yBot - 40; y++) {
+          const vBox = (y - yTop) / (yBot - yTop);
+          const v = (vBox - vPadT) / (vPadB - vPadT);
+          if (v < 0 || v > 1) continue;
+
+          const xL = xTL + (xBL - xTL) * vBox;
+          const xR = xTR + (xBR - xTR) * vBox;
+
+          for (let x = Math.floor(xL + 20); x <= Math.ceil(xR - 20); x++) {
+            const uBox = (x - xL) / (xR - xL);
+            const u = (uBox - uPadL) / (uPadR - uPadL);
+            if (u < 0 || u > 1) continue;
+
+            const pi = (y * OUT_W + x) * 4;
+            const pR = photoPix[pi];
+            const pG = photoPix[pi + 1];
+            const pB = photoPix[pi + 2];
+
+            // Kraft fiber local gradient for micro-displacement into recycled paperboard
+            const piL = (y * OUT_W + (x - 2)) * 4;
+            const piR = (y * OUT_W + (x + 2)) * 4;
+            const piU = ((y - 2) * OUT_W + x) * 4;
+            const piD = ((y + 2) * OUT_W + x) * 4;
+            const gx = (photoPix[piR] - photoPix[piL]) / 255.0;
+            const gy = (photoPix[piD] - photoPix[piU]) / 255.0;
+
+            const fx = u * (fw - 1) + gx * 3.5;
+            const fy = v * (fh - 1) + gy * 3.5;
+
+            const dux = fw / ((xR - xL) * (uPadR - uPadL));
+            const dvy = fh / ((yBot - yTop) * (vPadB - vPadT));
+            const s = sampleSS(fdata, fw, fh, fx, fy, dux, 0, 0, dvy);
+
+            // Subtle 1.5px letterpress blind-deboss edge highlight on right edge (raking left window light!)
+            const sLeft = sampleBilinear(fdata, fw, fh, fx - dux * 1.6, fy);
+            const debossEdge = Math.max(0, (sLeft[3] - s[3]) / 255.0);
+
+            if (s[3] < 1 && debossEdge < 0.05) continue;
+
+            if (s[3] >= 1) {
+              // Recycled kraft fiber micro-breakup: bright wood pulp specks subtly lift through dark ink
+              const pLum = (0.299 * pR + 0.587 * pG + 0.114 * pB) / 255.0;
+              const fiberBreakup = clamp(1.0 - Math.max(0, (pLum - 0.72) * 1.4), 0.78, 1.0);
+              const inkR = s[0] / 255.0;
+              const inkG = s[1] / 255.0;
+              const inkB = s[2] / 255.0;
+
+              // Multiply ink into actual kraft cardboard color so left-to-right daylight matches 100%
+              const outR = pR * (inkR * 0.90 + 0.10) + 12 * pLum;
+              const outG = pG * (inkG * 0.90 + 0.10) + 9 * pLum;
+              const outB = pB * (inkB * 0.90 + 0.10) + 6 * pLum;
+              const outA = (s[3] / 255.0) * 0.88 * fiberBreakup;
+
+              dst[pi] = clamp(Math.round(outR), 0, 255);
+              dst[pi + 1] = clamp(Math.round(outG), 0, 255);
+              dst[pi + 2] = clamp(Math.round(outB), 0, 255);
+              dst[pi + 3] = clamp(Math.round(outA * 255), 0, 255);
+            } else {
+              // Subtle warm highlight lip on the right bevel of debossed strokes
+              dst[pi] = clamp(Math.round(pR * 1.14), 0, 255);
+              dst[pi + 1] = clamp(Math.round(pG * 1.12), 0, 255);
+              dst[pi + 2] = clamp(Math.round(pB * 1.10), 0, 255);
+              dst[pi + 3] = clamp(Math.round(debossEdge * 0.24 * 255), 0, 255);
+            }
+          }
+        }
+        ctx.putImageData(out, 0, 0);
+        return c;
+      }
+
+      // Create zoomed-in QA composite sheet so we can visually inspect every curved edge at 1:1!
+      function makeCompositeCrop(photoImg, overlayCanvases, cropX, cropY, cropW, cropH) {
+        const c = document.createElement("canvas");
+        c.width = cropW;
+        c.height = cropH;
+        const ctx = c.getContext("2d");
+        const full = document.createElement("canvas");
+        full.width = 1792;
+        full.height = 2400;
+        const fctx = full.getContext("2d");
+        fctx.drawImage(photoImg, 0, 0, 1792, 2400);
+        for (const ov of overlayCanvases) {
+          fctx.drawImage(ov, 0, 0, 1792, 2400);
+        }
+        ctx.drawImage(full, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+        return c.toDataURL("image/jpeg", 0.93);
+      }
+
+      async function run() {
+        await document.fonts.ready;
+        // Force font glyph load before drawing to canvas
+        await document.fonts.load('600 72px "Playfair Display"');
+        await document.fonts.load('400 28px "Space Mono"');
+
+        const imgs = {
+          bottlePhoto: await loadImage("/assets/studio/blank-amber-bottle.jpg"),
+          candlePhoto: await loadImage("/assets/studio/blank-candle-jar.jpg"),
+          soapPhoto: await loadImage("/assets/studio/blank-soap-box.jpg"),
+          pro002: await loadImage("/assets/product/PRO-002.png"),
+          pro002Cream: await loadImage("/assets/product/PRO-002-cream.png"),
+          pro003: await loadImage("/assets/product/PRO-003.png"),
+          pro003Cream: await loadImage("/assets/product/PRO-003-cream.png"),
+          lavender: await loadImage("/assets/product/HERO-lavender-espresso.png"),
+          lavenderCream: await loadImage("/assets/product/HERO-lavender-cream.png"),
+          eucalyptusCream: await loadImage("/assets/product/BOT-003-cream.png"),
+          chamomile: await loadImage("/assets/product/BOT-002-espresso.png"),
+          bad003: await loadImage("/assets/product/BAD-003-espresso.png"),
+          lbl009: await loadImage("/assets/product/LBL-009-espresso.png"),
+          bot009: await loadImage("/assets/product/BOT-009-espresso.png"),
+          bad002: await loadImage("/assets/product/BAD-002-espresso.png"),
+          bad009: await loadImage("/assets/product/BAD-009-espresso.png"),
+        };
+
+        document.getElementById("status").textContent = "Warping amber bottle layers...";
+        const blueprintFlat = buildBlueprintTexture(imgs);
+        const verdantFlat = buildVerdantInkTexture(imgs);
+        const solisFlat = buildSolisInkTexture(imgs);
+
+        const bottleBlueprint = renderBottleLayer("blueprint", blueprintFlat);
+        const bottleVerdantPaper = renderBottleLayer("verdant-paper", null);
+        const bottleVerdantInk = renderBottleLayer("verdant-ink", verdantFlat);
+        const bottleSolisFull = renderBottleLayer("solis-full", solisFlat);
+
+        document.getElementById("status").textContent = "Warping candle jar & kraft soap box...";
+        const candleFlat = buildCandleFlatTexture(imgs);
+        const candleSolstice = renderCandleMockup(imgs.candlePhoto, candleFlat);
+
+        const soapFlat = buildSoapFlatTexture(imgs);
+        const soapTerra = renderSoapMockup(imgs.soapPhoto, soapFlat);
+
+        window.__BAKED_MOCKUPS = {
+          "bottle-blueprint-warped.png": bottleBlueprint.toDataURL("image/png"),
+          "bottle-verdant-paper-warped.png": bottleVerdantPaper.toDataURL("image/png"),
+          "bottle-verdant-ink-warped.png": bottleVerdantInk.toDataURL("image/png"),
+          "bottle-solis-full-warped.png": bottleSolisFull.toDataURL("image/png"),
+          "candle-solstice-warped.png": candleSolstice.toDataURL("image/png"),
+          "soap-terra-warped.png": soapTerra.toDataURL("image/png"),
+        };
+
+        window.__QA_CROPS = {
+          "qa-bottle-verdant.jpg": makeCompositeCrop(
+            imgs.bottlePhoto,
+            [bottleVerdantPaper, bottleVerdantInk],
+            610, 1220, 580, 740
+          ),
+          "qa-bottle-solis.jpg": makeCompositeCrop(
+            imgs.bottlePhoto,
+            [bottleSolisFull],
+            610, 1220, 580, 740
+          ),
+          "qa-bottle-blueprint.jpg": makeCompositeCrop(
+            imgs.bottlePhoto,
+            [bottleBlueprint],
+            610, 1220, 580, 740
+          ),
+          "qa-candle-solstice.jpg": makeCompositeCrop(
+            imgs.candlePhoto,
+            [candleSolstice],
+            460, 1020, 880, 940
+          ),
+          "qa-soap-terra.jpg": makeCompositeCrop(
+            imgs.soapPhoto,
+            [soapTerra],
+            460, 620, 880, 1260
+          ),
+        };
+
+        document.getElementById("status").textContent = "DONE";
+        window.__BAKE_DONE = true;
+      }
+
+      run().catch((err) => {
+        window.__BAKE_ERROR = String(err && err.stack ? err.stack : err);
+        document.getElementById("status").textContent = "ERR: " + window.__BAKE_ERROR;
+      });
+    </script>
+  </body>
+</html>
