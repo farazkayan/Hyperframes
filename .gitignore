@@ -7,17 +7,24 @@ coverage/
 .env*
 !.env.example
 
-# HyperFrames rendered exports, previews, caches, and temporary artifacts
+# HyperFrames generated projects, exports, intermediate renders, and caches
 .hyperframes/
-hyperframes-workspace/exports/*.mp4
-hyperframes-workspace/exports/*.mov
-hyperframes-workspace/exports/*.webm
-hyperframes-workspace/projects/**/*.mp4
-hyperframes-workspace/projects/**/*.mov
-hyperframes-workspace/projects/**/*.webm
-hyperframes-workspace/projects/**/*.wav
-hyperframes-workspace/projects/**/snaps*/
-hyperframes-workspace/projects/**/tmp/
-hyperframes-workspace/projects/**/temp/
-hyperframes-workspace/projects/**/*-preview.*
-hyperframes-workspace/projects/**/*-qa-*.png
+hyperframes-workspace/.qa*/
+hyperframes-workspace/projects/*
+!hyperframes-workspace/projects/.gitkeep
+hyperframes-workspace/exports/*
+!hyperframes-workspace/exports/.gitkeep
+
+# Temporary render and QA artifacts
+hyperframes-workspace/**/snaps*/
+hyperframes-workspace/**/tmp/
+hyperframes-workspace/**/temp/
+hyperframes-workspace/**/*-preview.*
+hyperframes-workspace/**/*-qa-*.png
+
+# Keep permanent shared voice assets and reusable tooling tracked
+!hyperframes-workspace/assets/audio/narrator-voice-profile.json
+!hyperframes-workspace/assets/audio/VOICE_PROFILE.md
+!hyperframes-workspace/assets/audio/FARAZ_STUDIO_SIGNATURE_NARRATOR_reference.wav
+!hyperframes-workspace/assets/audio/voice-audition/
+!hyperframes-workspace/assets/audio/voice-audition/*.wav

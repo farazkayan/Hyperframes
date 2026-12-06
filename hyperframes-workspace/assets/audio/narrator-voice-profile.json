@@ -1,0 +1,16 @@
+{
+  "profileId": "FARAZ_STUDIO_SIGNATURE_NARRATOR",
+  "name": "Solo Studio Narrator (Zephyr)",
+  "model": "gemini-3.8-flash-tts",
+  "apiVersion": "v1beta",
+  "languageCode": "en-US",
+  "voiceConfig": {
+    "prebuiltVoiceConfig": {
+      "voiceName": "Zephyr"
+    }
+  },
+  "referenceSample": "hyperframes-workspace/assets/audio/FARAZ_STUDIO_SIGNATURE_NARRATOR_reference.wav",
+  "originalAuditionSample": "hyperframes-workspace/assets/audio/voice-audition/candidate_01_bright_cheeky.wav",
+  "selectedFromAudition": "candidate_01_bright_cheeky (Zephyr) chosen over candidate_02_sarcastic_witty (Kore) and candidate_03_energetic_playful (Aoede) for bright, forward, medium-high youthful American female short-form narrator character.",
+  "baseStyle": "Bright, cheeky, conversational young adult American female social-media narrator. Medium-high pitch, crisp consonants, naturally quick expressive delivery, playful pitch swings, slight sarcastic undertone on jokes, telling a friend a funny relatable story. Never deep, corporate, or robotic."
+}
